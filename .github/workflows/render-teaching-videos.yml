@@ -1,0 +1,91 @@
+name: Render and publish teaching videos
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "video-lessons/**"
+      - ".github/workflows/render-teaching-videos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teaching-video-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render all videos with Manim
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install rendering system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+      - name: Install Manim Community Edition
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "manim==0.19.0"
+      - name: Render, validate duration and update website assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          MEDIA="$RUNNER_TEMP/manim-media"
+          mkdir -p "$MEDIA" assets/videos/python public/assets/videos/python
+          render_video() {
+            local source="$1"
+            local scene="$2"
+            local filename="$3"
+            local destination="$4"
+            echo "Rendering $scene -> $filename"
+            manim -qm --media_dir "$MEDIA" --format mp4 -o "$filename" "$source" "$scene"
+            local rendered
+            rendered="$(find "$MEDIA" -type f -name "$filename" -print -quit)"
+            test -n "$rendered"
+            local seconds
+            seconds="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$rendered")"
+            echo "$filename duration: ${seconds}s"
+            awk -v duration="$seconds" 'BEGIN { if (duration < 180) { print "ERROR: video is shorter than 180 seconds"; exit 1 } }'
+            cp "$rendered" "$destination"
+            cp "$rendered" "public/$destination"
+          }
+          render_video video-lessons/marketing/lx_studio_overview.py LXStudioOverview assets/videos/lx-studio-overview.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonVariables assets/videos/python/PythonVariables.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonDataTypes assets/videos/python/PythonDataTypes.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonOperators assets/videos/python/PythonOperators.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonStrings assets/videos/python/PythonStrings.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonConditionals assets/videos/python/PythonConditionals.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonLoops assets/videos/python/PythonLoops.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonFunctions assets/videos/python/PythonFunctions.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonLists assets/videos/python/PythonLists.mp4
+      - name: Build and verify the production site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          for video in dist/assets/videos/lx-studio-overview.mp4 dist/assets/videos/python/*.mp4; do
+            test -s "$video"
+            duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video")"
+            awk -v duration="$duration" 'BEGIN { if (duration < 180) exit 1 }'
+          done
+      - name: Commit rendered videos to the website repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/videos public/assets/videos
+          if git diff --cached --quiet; then
+            echo "Rendered files match current assets; no asset commit needed."
+          else
+            git commit -m "Publish extended 3-minute teaching videos"
+            git push origin HEAD:master
+          fi
