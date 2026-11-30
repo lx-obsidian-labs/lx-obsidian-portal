@@ -95,7 +95,7 @@ class PythonMicroLesson(Scene):
             question.scale_to_fit_width(11.6).to_edge(DOWN, buff=0.62)
             group = VGroup(title, body, panel, code, question)
             self.play(FadeIn(group, shift=UP * 0.12), run_time=0.85)
-            self.wait(12.0)
+            self.wait(14.0)
             self.play(FadeOut(group), run_time=0.45)
 
 class PythonVariables(PythonMicroLesson):
