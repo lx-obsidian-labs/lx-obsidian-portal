@@ -1,0 +1,62 @@
+name: Render Python micro-lessons
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'video-lessons/python/**'
+      - '.github/workflows/render-python-lessons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-manim-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render eight beginner clips
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: video-lessons/python/requirements.txt
+      - name: Install system rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+      - name: Install Manim
+        working-directory: video-lessons/python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Check Python syntax
+        working-directory: video-lessons/python
+        run: python -m compileall -q python_fundamentals.py
+      - name: Render all eight preview clips
+        working-directory: video-lessons/python
+        run: >-
+          manim --renderer=cairo --disable_caching -ql python_fundamentals.py
+          PythonVariables PythonDataTypes PythonOperators PythonStrings
+          PythonConditionals PythonLoops PythonFunctions PythonLists
+      - name: Publish rendered previews as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-manim-preview-clips
+          path: video-lessons/python/media/videos/python_fundamentals/480p15/*.mp4
+          if-no-files-found: error
+          retention-days: 30
+      - name: Write render summary
+        if: always()
+        run: |
+          echo '## Python Manim preview render' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Eight beginner scenes were requested: variables, data types, operators, strings, conditions, loops, functions and lists.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Preview quality: 480p at 15 fps. Review before producing final high-quality exports.' >> "$GITHUB_STEP_SUMMARY"
