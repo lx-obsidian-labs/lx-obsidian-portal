@@ -29,6 +29,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+
       - name: Install Manim
         working-directory: video-lessons/python
         run: |
@@ -43,11 +44,16 @@ jobs:
             manim -ql --disable_caching --media_dir rendered python_fundamentals.py "$scene"
           done
 
-      - name: Collect MP4 files
+      - name: Collect final lesson videos
         run: |
+          set -euo pipefail
           mkdir -p video-lessons/python/output
-          find video-lessons/python/rendered -type f -name "*.mp4" -exec cp {} video-lessons/python/output/ \;
-          test "$(find video-lessons/python/output -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
+          find video-lessons/python/output -maxdepth 1 -type f -name "*.mp4" -delete
+          find video-lessons/python/rendered/videos/python_fundamentals/480p15 -maxdepth 1 -type f -name "*.mp4" -exec cp {} video-lessons/python/output/ \;
+          echo "Collected videos:"
+          ls -lh video-lessons/python/output
+          count="$(find video-lessons/python/output -maxdepth 1 -type f -name "*.mp4" | wc -l)"
+          test "$count" -eq 8
 
       - name: Upload rendered lessons
         uses: actions/upload-artifact@v4
