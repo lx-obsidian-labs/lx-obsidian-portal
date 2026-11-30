@@ -1,0 +1,43 @@
+name: Publish Python Manim lessons
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-python-manim.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-python-manim
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download verified Manim render artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46387361716 --repo "${GITHUB_REPOSITORY}" --name lx-python-manim-lessons --dir /tmp/python-lessons
+          test "$(find /tmp/python-lessons -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
+      - name: Publish videos to site assets
+        run: |
+          mkdir -p public/assets/videos/python
+          cp /tmp/python-lessons/*.mp4 public/assets/videos/python/
+          test "$(find public/assets/videos/python -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
+          ls -lh public/assets/videos/python/
+      - name: Commit and push published lesson videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/videos/python/*.mp4
+          if git diff --cached --quiet; then
+            echo "Video assets are already published."
+          else
+            git commit -m "feat: publish eight Python Manim lessons"
+            git push
+          fi
