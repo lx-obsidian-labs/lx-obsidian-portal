@@ -60,7 +60,7 @@ jobs:
             cp "$rendered" "$destination"
             cp "$rendered" "public/$destination"
           }
-          render_video video-lessons/marketing/lx_studio_overview.py LXStudioOverview assets/videos/lx-studio-overview.mp4
+          render_video video-lessons/marketing/lx_studio_overview.py LXStudioOverview lx-studio-overview.mp4 assets/videos/lx-studio-overview.mp4
           render_video video-lessons/python/python_fundamentals.py PythonVariables assets/videos/python/PythonVariables.mp4
           render_video video-lessons/python/python_fundamentals.py PythonDataTypes assets/videos/python/PythonDataTypes.mp4
           render_video video-lessons/python/python_fundamentals.py PythonOperators assets/videos/python/PythonOperators.mp4
