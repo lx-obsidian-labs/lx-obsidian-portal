@@ -107,3 +107,33 @@ class LXStudioOverview(Scene):
         self.play(FadeIn(logo_box, scale=0.8), FadeIn(logo, scale=0.8), run_time=1.1)
         self.play(Write(name), FadeIn(url), run_time=1.4)
         self.wait(4.0)
+
+        # Expanded studio narrative: practical service details, delivery safeguards
+        # and client decision points. Each segment adds genuine context, not filler.
+        chapters = [
+            ("SOFTWARE THAT FITS THE WORK", "We map the current process before choosing a framework. The goal is a system that removes friction, not technology for its own sake.", "Workflow  →  requirements  →  prototype", "Which repeated task is slowing your team down?"),
+            ("WEB PLATFORMS", "Responsive websites and portals can turn scattered information into a clear customer journey, with fast navigation and accessible layouts.", "Discover  →  understand  →  enquire", "What should a visitor do next on your website?"),
+            ("MOBILE APPLICATIONS", "Mobile products should make a focused task easier on a phone. We consider screen size, connectivity, permissions and release constraints.", "Useful features  +  thoughtful UX", "Which feature belongs on mobile first?"),
+            ("APPLIED AI", "AI is most useful when attached to a defined workflow: classifying information, drafting, searching or assisting a human decision.", "Input  →  model  →  review  →  action", "Where would automation save measurable time?"),
+            ("DATA AND INTEGRATIONS", "Systems often need to exchange data. We plan APIs, validation and clear ownership so integrations remain understandable and maintainable.", "Client app  ↔  API  ↔  trusted data", "Which systems need to share information?"),
+            ("SECURITY BY DESIGN", "Security includes access control, secret management, input validation and sensible error handling—not a final checklist alone.", "Least privilege  ·  validate  ·  monitor", "What information should each user be allowed to see?"),
+            ("CLOUD INFRASTRUCTURE", "Deployment choices affect reliability, cost and maintenance. We match infrastructure to the workload and keep configuration reproducible.", "Build  →  test  →  deploy  →  observe", "What must remain available when traffic grows?"),
+            ("A CLEAR DELIVERY PROCESS", "We clarify scope, identify priorities and agree on acceptance criteria before building. That keeps decisions visible throughout delivery.", "Scope  ·  milestones  ·  acceptance", "How will you know the project is successful?"),
+            ("TEST AND REFINE", "Testing checks important paths and edge cases. Feedback then guides refinement, rather than relying on appearance alone.", "Test critical flows  →  fix  →  retest", "What is the most important user journey to test?"),
+            ("LAUNCH AND SUPPORT", "A launch is a milestone, not the end. Documentation, monitoring and planned maintenance help the product remain useful.", "Release  →  monitor  →  improve", "Who will own the product after launch?"),
+            ("START WITH THE CHALLENGE", "You do not need a technical brief. Describe the problem, who experiences it and what a better outcome would look like.", "Problem  +  users  +  desired outcome", "What would a better day-to-day process look like?"),
+            ("LET'S BUILD SOMETHING USEFUL", "LX Obsidian Labs helps shape practical software, mobile, AI and digital-platform solutions around real business needs.", "lxobsidianportal.co.za", "Bring us the challenge; we can define the next step together."),
+        ]
+        for index, (heading, detail, process, prompt) in enumerate(chapters, start=1):
+            section = Text(f"{index:02d}  {heading}", font_size=30, color=CYAN, weight=BOLD)
+            section.scale_to_fit_width(11.7).to_edge(UP, buff=0.78)
+            copy = Text(detail, font_size=23, color=WHITE, line_spacing=0.95)
+            copy.scale_to_fit_width(11.5).move_to(UP * 0.65)
+            process_line = Text(process, font_size=25, color=GREEN, weight=SEMIBOLD)
+            process_line.scale_to_fit_width(11.5).move_to(DOWN * 0.55)
+            checkpoint = Text("THINK ABOUT IT  ·  " + prompt, font_size=18, color=YELLOW)
+            checkpoint.scale_to_fit_width(11.5).to_edge(DOWN, buff=0.62)
+            card = VGroup(section, copy, process_line, checkpoint)
+            self.play(FadeIn(card, shift=UP * 0.12), run_time=0.85)
+            self.wait(13.0)
+            self.play(FadeOut(card), run_time=0.45)
