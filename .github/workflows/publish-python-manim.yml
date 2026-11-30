@@ -1,8 +1,12 @@
 name: Publish Python Manim lessons
 on:
-  push:
-    paths:
-      - ".github/workflows/publish-python-manim.yml"
+  workflow_run:
+    workflows:
+      - Render Python Manim micro-lessons
+    types:
+      - completed
+    branches:
+      - master
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,20 +16,30 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Check out site
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Download verified Manim render artifact
+      - name: Download the successful Manim render artifact
         env:
           GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          gh run download 46387361716 --repo "${GITHUB_REPOSITORY}" --name lx-python-manim-lessons --dir /tmp/python-lessons
+          set -euo pipefail
+          run_id="$SOURCE_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --workflow render-python-manim.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          test -n "$run_id"
+          echo "Downloading render artifact from run $run_id"
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name lx-python-manim-lessons --dir /tmp/python-lessons
           test "$(find /tmp/python-lessons -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
       - name: Publish videos to the site's root asset directory
         run: |
+          set -euo pipefail
           mkdir -p assets/videos/python
           cp /tmp/python-lessons/*.mp4 assets/videos/python/
           test "$(find assets/videos/python -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
@@ -38,6 +52,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Video assets are already published."
           else
-            git commit -m "feat: publish eight Python Manim lessons"
+            git commit -m "feat: publish extended Python Manim lessons"
             git push
           fi
