@@ -65,14 +65,14 @@ jobs:
             cp "$rendered" "public/$destination"
           }
           render_video video-lessons/marketing/lx_studio_overview.py LXStudioOverview lx-studio-overview.mp4 assets/videos/lx-studio-overview.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonVariables assets/videos/python/PythonVariables.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonDataTypes assets/videos/python/PythonDataTypes.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonOperators assets/videos/python/PythonOperators.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonStrings assets/videos/python/PythonStrings.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonConditionals assets/videos/python/PythonConditionals.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonLoops assets/videos/python/PythonLoops.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonFunctions assets/videos/python/PythonFunctions.mp4
-          render_video video-lessons/python/python_fundamentals.py PythonLists assets/videos/python/PythonLists.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonVariables PythonVariables.mp4 assets/videos/python/PythonVariables.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonDataTypes PythonDataTypes.mp4 assets/videos/python/PythonDataTypes.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonOperators PythonOperators.mp4 assets/videos/python/PythonOperators.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonStrings PythonStrings.mp4 assets/videos/python/PythonStrings.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonConditionals PythonConditionals.mp4 assets/videos/python/PythonConditionals.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonLoops PythonLoops.mp4 assets/videos/python/PythonLoops.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonFunctions PythonFunctions.mp4 assets/videos/python/PythonFunctions.mp4
+          render_video video-lessons/python/python_fundamentals.py PythonLists PythonLists.mp4 assets/videos/python/PythonLists.mp4
       - name: Build and verify the production site
         run: |
           npm ci --no-audit --no-fund
