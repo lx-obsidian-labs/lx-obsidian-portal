@@ -87,5 +87,17 @@ jobs:
             echo "Rendered files match current assets; no asset commit needed."
           else
             git commit -m "Publish extended 3-minute teaching videos"
-            git push origin HEAD:master
+            # The studio overview workflow may publish concurrently; rebase and retry.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin master
+              git rebase origin/master
+              if git push origin HEAD:master; then
+                echo "All rendered teaching videos published."
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; refreshing master and retrying."
+              sleep $((attempt * 3))
+            done
+            echo "Could not publish rendered videos after five attempts." >&2
+            exit 1
           fi
