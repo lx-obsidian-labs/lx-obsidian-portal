@@ -53,6 +53,10 @@ jobs:
             local rendered
             rendered="$(find "$MEDIA" -type f -name "$filename" -print -quit)"
             test -n "$rendered"
+            # All scenes are silent; encode compact, web-friendly H.264 for Git LFS-free hosting.
+            local compressed="$RUNNER_TEMP/compressed-$filename"
+            ffmpeg -y -i "$rendered" -an -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -movflags +faststart "$compressed"
+            rendered="$compressed"
             local seconds
             seconds="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$rendered")"
             echo "$filename duration: ${seconds}s"
