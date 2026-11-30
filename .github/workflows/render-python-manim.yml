@@ -1,0 +1,58 @@
+name: Render Python Manim micro-lessons
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "video-lessons/python/**"
+      - ".github/workflows/render-python-manim.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: video-lessons/python/requirements.txt
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+      - name: Install Manim
+        working-directory: video-lessons/python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Render all eight lessons
+        working-directory: video-lessons/python
+        run: |
+          mkdir -p rendered
+          for scene in PythonVariables PythonDataTypes PythonOperators PythonStrings PythonConditionals PythonLoops PythonFunctions PythonLists; do
+            manim -ql --disable_caching --media_dir rendered python_fundamentals.py "$scene"
+          done
+
+      - name: Collect MP4 files
+        run: |
+          mkdir -p video-lessons/python/output
+          find video-lessons/python/rendered -type f -name "*.mp4" -exec cp {} video-lessons/python/output/ \;
+          test "$(find video-lessons/python/output -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
+
+      - name: Upload rendered lessons
+        uses: actions/upload-artifact@v4
+        with:
+          name: lx-python-manim-lessons
+          path: video-lessons/python/output/*.mp4
+          if-no-files-found: error
+          retention-days: 30
