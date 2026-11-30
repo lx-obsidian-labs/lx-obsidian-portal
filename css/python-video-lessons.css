@@ -1,0 +1,11 @@
+.ol-python-video-lessons{scroll-margin-top:6rem}
+.ol-python-video-intro{max-width:760px;color:var(--saas-muted,#a7b0c0);line-height:1.7}
+.ol-python-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.6rem}
+.ol-python-video-card{min-width:0;padding:1.15rem;border:1px solid rgba(167,176,192,.2);border-radius:18px;background:linear-gradient(145deg,rgba(21,25,34,.96),rgba(11,13,18,.96));box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.ol-python-video-card__top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;color:#57d7ff;font-size:.7rem;font-weight:700;letter-spacing:.12em}
+.ol-python-video-card__top span:first-child{display:grid;place-items:center;width:2rem;height:2rem;border-radius:9px;background:rgba(46,107,255,.16);font-size:.8rem}
+.ol-python-video-card h3{margin:.8rem 0 .35rem;color:#f4f6fa;font-size:1.15rem}
+.ol-python-video-card p{min-height:2.8em;margin:0 0 1rem;color:#a7b0c0;font-size:.92rem;line-height:1.55}
+.ol-python-video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#08090c;border:1px solid #303949;border-radius:12px}
+.ol-python-video-note{margin-top:1.2rem;color:#a7b0c0;font-size:.88rem}
+@media(max-width:680px){.ol-python-video-grid{grid-template-columns:1fr;gap:.85rem}.ol-python-video-card{padding:1rem}.ol-python-video-card p{min-height:0}}
