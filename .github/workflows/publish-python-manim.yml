@@ -24,17 +24,17 @@ jobs:
         run: |
           gh run download 46387361716 --repo "${GITHUB_REPOSITORY}" --name lx-python-manim-lessons --dir /tmp/python-lessons
           test "$(find /tmp/python-lessons -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
-      - name: Publish videos to site assets
+      - name: Publish videos to the site's root asset directory
         run: |
-          mkdir -p public/assets/videos/python
-          cp /tmp/python-lessons/*.mp4 public/assets/videos/python/
-          test "$(find public/assets/videos/python -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
-          ls -lh public/assets/videos/python/
+          mkdir -p assets/videos/python
+          cp /tmp/python-lessons/*.mp4 assets/videos/python/
+          test "$(find assets/videos/python -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 8
+          ls -lh assets/videos/python/
       - name: Commit and push published lesson videos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/assets/videos/python/*.mp4
+          git add assets/videos/python/*.mp4
           if git diff --cached --quiet; then
             echo "Video assets are already published."
           else
