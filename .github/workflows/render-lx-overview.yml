@@ -50,5 +50,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/videos/lx-studio-overview.mp4
+          if git diff --cached --quiet; then
+            echo "The rendered studio film is already up to date."
+            exit 0
+          fi
           git commit -m "feat: publish LX studio overview video"
-          git push
+          # Other site edits may land while Manim renders. Rebase the generated
+          # asset commit onto the newest default branch and retry the push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin master
+            git rebase origin/master
+            if git push origin HEAD:master; then
+              echo "Studio film published successfully."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after refreshing master."
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish after five attempts." >&2
+          exit 1
