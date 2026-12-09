@@ -354,3 +354,39 @@ if (!sitemap.includes('https://www.lxobsidianportal.co.za/sa-innovation-college<
 }
 if (!llms.includes('/sa-innovation-college')) throw Error('Flagship case study missing from llms.txt');
 console.log('SA Innovation College flagship case study, structured data and internal discovery paths verified');
+
+
+// Education search-intent cluster checks.
+const collegeGuide = fs.readFileSync(path.join(dist, 'college-website-checklist-south-africa.html'), 'utf8');
+for (const marker of [
+  'College Website Design Checklist for South Africa',
+  'programme information',
+  'admissions',
+  'mobile usability',
+  'accessibility',
+  'POPIA',
+  'technical SEO',
+  'https://www.sainnovationcollege.co.za/',
+  '/sa-innovation-college',
+  '/education-software',
+  '/contact'
+]) {
+  if (!collegeGuide.toLowerCase().includes(marker.toLowerCase())) {
+    throw Error('College website planning guide missing: ' + marker);
+  }
+}
+for (const block of collegeGuide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+  try { JSON.parse(block[1]); }
+  catch (error) { throw Error('Invalid college website guide JSON-LD: ' + error.message); }
+}
+if (!sitemap.includes('https://www.lxobsidianportal.co.za/college-website-checklist-south-africa</loc>')) {
+  throw Error('College website planning guide missing from sitemap');
+}
+if (!llms.includes('/college-website-checklist-south-africa')) {
+  throw Error('College website planning guide missing from llms.txt');
+}
+if (!educationHtml.includes('/college-website-checklist-south-africa') ||
+    !educationCase.includes('/college-website-checklist-south-africa')) {
+  throw Error('Education search-intent cluster internal links missing');
+}
+console.log('Education search-intent cluster passed: guide content, structured data, sitemap and internal links');
