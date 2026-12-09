@@ -335,7 +335,7 @@ for (const marker of [
     throw Error('SA Innovation College case study missing: ' + marker);
   }
 }
-for (const block of educationCase.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)) {
+for (const block of educationCase.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
   try { JSON.parse(block[1]); }
   catch (error) { throw Error('Invalid SA Innovation case-study JSON-LD: ' + error.message); }
 }
