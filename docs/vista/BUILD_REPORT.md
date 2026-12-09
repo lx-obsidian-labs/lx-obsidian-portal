@@ -1,6 +1,6 @@
-# Vista Cinema - Build Report
+# Vista Watch — Historical Build Report
 
-## Current release: 1.0.10 / 17
+## Historical release reference: 1.0.10 / 17 (last documented verification)
 
 [Verified artifact and release notes](RELEASE-1.0.10.md). Signed release build/lint, package/version/signature verification, JVM regressions and Android test APK compilation pass. Size **22,501,177 bytes**; SHA-256 **31BADF75DFBA417D3D3871BB76084311AE293A06C468C5399BCB1EDC88DA5B1A**. Certificate fingerprint matches the documented 1.0.9 production certificate. Final physical-device offline/onboarding/upgrade checks remain pending. Sections below preserve earlier release history.
 
