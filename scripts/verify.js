@@ -121,7 +121,7 @@ const servicePage=fs.readFileSync(path.join(dist,'services.html'),'utf8');
 const aboutPage=fs.readFileSync(path.join(dist,'about.html'),'utf8');
 const aiSummary=fs.readFileSync(path.join(dist,'llms.txt'),'utf8');
 for(const [name,content] of [['homepage',home],['about',aboutPage],['llms.txt',aiSummary]]) {
- if(!content.includes('Swaziland (now Eswatini)') || !content.includes('2020') || /Founded in South Africa in 2016/i.test(content)) throw Error('Company origin story mismatch: '+name);
+ if(!content.includes('Eswatini') || !content.includes('2016') || !content.includes('2020') || /Founded in South Africa in 2016/i.test(content)) throw Error('Company origin story mismatch: '+name);
 }
 const pricingKeys=['website','professional','ecommerce','mobile','automation','system','social-starter','social-growth','social-plus','care','seo','managed','domain-coza','domain-com'];
 for(const key of pricingKeys){
