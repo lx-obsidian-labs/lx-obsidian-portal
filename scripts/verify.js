@@ -251,3 +251,69 @@ console.log('Twelve programme catalogue and 33 new draft textbook titles verifie
 if(!courseCatalogue.includes('id="practical-guidebooks"')||!courseCatalogue.includes('72 guided labs and 12 integrated capstone projects'))throw Error('Practical guidebook inventory missing');
 for(const slug of ["course-junior-developer","course-business-technology","course-ai-literacy","course-digital-entrepreneurship","course-cybersecurity-foundations","course-data-analytics","course-cloud-devops","course-financial-bookkeeping","course-digital-marketing","course-project-management","course-advanced-ai-automation","course-crm-sales"]){const page=fs.readFileSync(path.join(dist,slug+'.html'),'utf8');if(!page.includes('id="practical-guidebook"')||!page.includes('20-page learner practical manual')||!page.includes('not yet hosted as a public download'))throw Error('Practical guidebook preview missing '+slug);}
 console.log('Twelve learner practical guidebook outlines and access disclosures verified');
+
+
+// SEO authority regression checks: structured data, service entities and AI-readable company facts.
+const seoPages = [
+  'index.html',
+  'vista.html',
+  'services.html',
+  'about.html',
+  'business-automation-solutions.html',
+  'education-software.html',
+  'mobile-apps.html',
+  'software-development-guide-south-africa.html',
+  'ai-automation-guide.html',
+  'engineering-case-studies.html'
+];
+for (const file of seoPages) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+  if (!blocks.length) throw Error('Structured data missing from SEO priority page: ' + file);
+  for (const block of blocks) {
+    try { JSON.parse(block[1]); }
+    catch (error) { throw Error('Invalid JSON-LD in ' + file + ': ' + error.message); }
+  }
+}
+for (const [file, serviceId] of [
+  ['business-automation-solutions.html', 'business-automation-solutions#service'],
+  ['education-software.html', 'education-software#service'],
+  ['mobile-apps.html', 'mobile-apps#service']
+]) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  if (!html.includes('"@type":"Service"') || !html.includes(serviceId) || !html.includes('"name":"South Africa"')) {
+    throw Error('Service entity or South African service area missing: ' + file);
+  }
+}
+const homeJsonLd = [...fs.readFileSync(path.join(dist, 'index.html'), 'utf8').matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+const homeOrganizations = [];
+for (const block of homeJsonLd) {
+  const data = JSON.parse(block[1]);
+  const nodes = Array.isArray(data['@graph']) ? data['@graph'] : [data];
+  for (const node of nodes) if (node['@type'] === 'Organization' && node.name === 'LX Obsidian Labs') homeOrganizations.push(node);
+}
+if (!homeOrganizations.length || homeOrganizations.some(node =>
+  node.logo !== 'https://www.lxobsidianportal.co.za/assets/og-default.png' ||
+  node.foundingDate !== '2016' ||
+  node.foundingLocation?.name !== 'Eswatini' ||
+  node.areaServed?.name !== 'South Africa'
+)) throw Error('Homepage company identity structured data is inconsistent');
+const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+for (const term of ['LX Obsidian Labs', 'Eswatini', '2016', 'South Africa', '/services', '/vista', '/contact']) {
+  if (!llms.includes(term)) throw Error('AI-readable company summary missing: ' + term);
+}
+if (/CineVista is affiliated|Vista Cinema/i.test(llms)) throw Error('Ambiguous or retired Vista product naming in llms.txt');
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+for (const route of [
+  'business-automation-solutions',
+  'education-software',
+  'mobile-apps',
+  'software-development-guide-south-africa',
+  'ai-automation-guide',
+  'engineering-case-studies'
+]) {
+  if (!sitemap.includes('https://www.lxobsidianportal.co.za/' + route + '</loc>')) {
+    throw Error('SEO priority route missing from sitemap: ' + route);
+  }
+}
+console.log('SEO authority checks passed: valid JSON-LD, service entities, company identity, llms.txt and sitemap coverage');
