@@ -115,3 +115,12 @@ These are concrete editorial defects, not assumptions:
 ## Production checks still outstanding
 
 The live crawl and source inspection do not establish successful form submission, D1 persistence, email notification, full sitemap response coverage, Search Console indexing, analytics conversion tracking, Core Web Vitals, keyboard/screen-reader usability, Cloudflare secret configuration or physical Android/TV compatibility. These require controlled runtime tests and the corresponding account/device access.
+
+
+## Owner-confirmed corrections and implementation update — 2026-12-09
+
+The owner confirmed that LX Obsidian Labs began in Eswatini in 2016, that Vista Watch is the official product name, and that the published service pricing is current.
+
+The authority branch now updates the company-origin wording and current product naming across the homepage, About page, Vista page, marketplace, portfolio, service and editorial pages, navigation/footer components, company directory, legal pages and AI-readable site information. The existing public service prices were intentionally left unchanged. The Vista page no longer describes the product as a former name; the current product identity is presented directly.
+
+Remaining verification: run the repository CI/build and inspect its generated output for any retired-name leakage; confirm the preview deployment; validate all current download links and checksums before touching APK artifacts. Legacy technical migration scripts and historical release records may still contain the old name where needed to describe past artifacts or test the migration, but should not surface in current marketing copy.
