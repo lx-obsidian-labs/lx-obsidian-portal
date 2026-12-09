@@ -89,7 +89,7 @@ ${dropdown('Product', [
     card('node', 'Synapse AI', 'Conversational intelligence', 'synapse.html'),
   ]),
   col('Apps', [
-    card('film', 'Vista Cinema', 'Free movie &amp; TV app', 'vista.html'),
+    card('film', 'Vista Watch', 'Free movie &amp; TV app', 'vista.html'),
     card('store', 'Marketplace', 'Tools &amp; templates', 'marketplace.html'),
   ]),
   col('Start', [
@@ -173,7 +173,7 @@ const GLASS_FOOTER =
 ${footCol('Platform', [
   ['ai.html', 'AI Platform'],
   ['synapse.html', 'Synapse AI'],
-  ['vista.html', 'Vista Cinema'],
+  ['vista.html', 'Vista Watch'],
   ['marketplace.html', 'Marketplace'],
 ])}
 ${footCol('Company', [
