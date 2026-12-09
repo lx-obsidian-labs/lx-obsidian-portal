@@ -19,12 +19,12 @@
 
 | Claim | Evidence required | Interim treatment |
 |---|---|---|
-| Founded in Eswatini/Swaziland in 2016 | Dated business records, archived work or other reliable documentation; confirm whether claim refers to founder activity or legal entity | Do not imply current legal entity existed then unless verified |
+| Studio origin | Owner-confirmed: LX Obsidian Labs began in Eswatini in 2016; founder relocated to South Africa in 2020 | Approved wording: “LX Obsidian Labs began in Eswatini in 2016.” Do not imply the current legal entity was incorporated in 2016 unless documented |
 | Founder relocated to South Africa in 2020 | Founder approval and consistency across public biography | Use only after confirmation |
 | South African company/studio | Confirm legal/operating entity, registration status and actual operating base | Prefer “South African-based studio” only if accurate |
-| Service starting prices | Approved current price list, exclusions, VAT/tax treatment, hosting and support limits | Reconcile before ads or proposals |
+| Service starting prices | Owner confirmed published service pricing is current | Preserve current published prices; clarify scope, exclusions and applicable taxes in individual quotes |
 | Free hosting | Written eligibility, usage limits, renewal terms and exclusions | Always qualify the offer |
-| Vista Watch version and compatibility | Current signed build, release notes, checksums and tested device matrix | Do not promote unverified downloads |
+| Vista Watch version and compatibility | Current signed build, release notes, checksums and tested device matrix | Product page currently lists 1.0.12; verify artifact/checksum and device matrix before changing downloads |
 | Synapse AI capabilities | Current release and tested workflow list | Label experimental features |
 | LX PDF Studio privacy/on-device processing | Verify code/runtime data flows and third-party dependencies | Do not make absolute privacy claims without evidence |
 | Pocket Business beta status | Current release, supported Android versions, testing status and known limitations | Label beta/testing accurately |
@@ -50,3 +50,10 @@
 5. Never describe a planned capability as currently available.
 6. Do not claim certification, compliance, security guarantees or uptime without evidence.
 7. Review this register monthly and before major campaigns.
+
+
+## Owner-confirmed corrections — 2026-12-09
+
+- Company origin wording: **LX Obsidian Labs began in Eswatini in 2016**. The founder relocated to South Africa in 2020. This is a studio-origin statement, not a claim about the incorporation date of a legal entity.
+- Official product name: **Vista Watch**. Public-facing pages, navigation, metadata, product cards, legal-page headings and AI-readable site information should use this name consistently. Legacy strings may remain in migration tests or historical artifact filenames where technically necessary, but not in current product copy.
+- Published service pricing: **confirmed current by the owner**. Do not alter the published amounts as part of this authority work.
