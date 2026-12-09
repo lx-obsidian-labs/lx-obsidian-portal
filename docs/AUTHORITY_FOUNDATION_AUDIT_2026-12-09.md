@@ -99,3 +99,19 @@ Keep service pricing as a transparent commercial feature, subject to price-list 
 - [ ] Content distribution owners and cadence assigned.
 
 **Important:** Findings above distinguish source-level observations from checks that still require production access or owner approval. No production website files were changed during this audit.
+
+
+## Confirmed cross-page inconsistencies found in the live crawl
+
+These are concrete editorial defects, not assumptions:
+
+1. The homepage and Vista footer state the studio was founded in Eswatini in 2016, while the About page says it was founded in South Africa in 2016. The About page also describes the current product as “Vista Cinema”, while the product has been rebranded to Vista Watch. Obtain owner approval for one historically accurate company-origin statement and one current product name, then update every page and structured-data reference consistently.
+2. The Vista product page currently labels the product “Meet Vista” and says “Formerly Vista Watch”, even though the current public brand is Vista Watch. The page's own body later says Vista Watch is the new name. Align the hero, page title, metadata, footer and downloads terminology.
+3. The sitemap has many route last-modified dates between October and November 2026. Dates must reflect actual content modification; check that every listed URL resolves and has the intended canonical before changing the sitemap.
+4. The repository root contains historical VistaCinema APK filenames while the live page advertises Vista Watch 1.0.12. The live release archive has older release links; verify every download target and checksum before removing or renaming any artifact.
+5. The About page lists client/organization names and logos and explicitly says logos are not endorsements. Confirm written publication permission and the exact nature of each engagement before using these as client testimonials or implying endorsement.
+6. The homepage and About page use different founder/company history narratives. The claims register must be approved before publishing press kits, proposals or founder bios.
+
+## Production checks still outstanding
+
+The live crawl and source inspection do not establish successful form submission, D1 persistence, email notification, full sitemap response coverage, Search Console indexing, analytics conversion tracking, Core Web Vitals, keyboard/screen-reader usability, Cloudflare secret configuration or physical Android/TV compatibility. These require controlled runtime tests and the corresponding account/device access.
