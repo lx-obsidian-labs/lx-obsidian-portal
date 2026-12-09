@@ -317,3 +317,40 @@ for (const route of [
   }
 }
 console.log('SEO authority checks passed: valid JSON-LD, service entities, company identity, llms.txt and sitemap coverage');
+
+
+// Flagship education case-study marketing checks.
+const educationCase = fs.readFileSync(path.join(dist, 'sa-innovation-college.html'), 'utf8');
+for (const marker of [
+  'SA Innovation College Website Case Study',
+  'https://www.sainnovationcollege.co.za/',
+  'https://github.com/lx-obsidian-labs/sa-innovation-college',
+  'Next.js 16',
+  'React 19',
+  'Course discovery',
+  'admissions',
+  'does not claim independently measured enrolment'
+]) {
+  if (!educationCase.toLowerCase().includes(marker.toLowerCase())) {
+    throw Error('SA Innovation College case study missing: ' + marker);
+  }
+}
+for (const block of educationCase.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)) {
+  try { JSON.parse(block[1]); }
+  catch (error) { throw Error('Invalid SA Innovation case-study JSON-LD: ' + error.message); }
+}
+const portfolioHtml = fs.readFileSync(path.join(dist, 'portfolio.html'), 'utf8');
+const caseStudiesHtml = fs.readFileSync(path.join(dist, 'engineering-case-studies.html'), 'utf8');
+const educationHtml = fs.readFileSync(path.join(dist, 'education-software.html'), 'utf8');
+for (const [file, html] of [
+  ['portfolio.html', portfolioHtml],
+  ['engineering-case-studies.html', caseStudiesHtml],
+  ['education-software.html', educationHtml]
+]) {
+  if (!html.includes('/sa-innovation-college')) throw Error('Flagship case-study discovery link missing from ' + file);
+}
+if (!sitemap.includes('https://www.lxobsidianportal.co.za/sa-innovation-college</loc>')) {
+  throw Error('Flagship education case study missing from sitemap');
+}
+if (!llms.includes('/sa-innovation-college')) throw Error('Flagship case study missing from llms.txt');
+console.log('SA Innovation College flagship case study, structured data and internal discovery paths verified');
