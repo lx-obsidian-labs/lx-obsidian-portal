@@ -39,6 +39,7 @@ Project scope, timelines and pricing depend on requirements. The current service
 
 - [Portfolio](/portfolio): selected products and engineering work.
 - [Engineering case studies](/engineering-case-studies): project examples and technical context.
+- [SA Innovation College case study](/sa-innovation-college): education website engineering, course discovery and admissions journeys, with links to the public website and project repository.
 - [Software development planning guide](/software-development-guide-south-africa): requirements, costs, privacy, testing and maintenance.
 - [AI workflow automation guide](/ai-automation-guide): evaluating and measuring AI automation.
 - [Insights](/blog): articles and technical resources.
