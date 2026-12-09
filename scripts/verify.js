@@ -125,7 +125,7 @@ for(const [name,content] of [['homepage',home],['about',aboutPage],['llms.txt',a
 }
 const pricingKeys=['website','professional','ecommerce','mobile','automation','system','social-starter','social-growth','social-plus','care','seo','managed','domain-coza','domain-com'];
 for(const key of pricingKeys){
- const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\\s\\S]*?<\\/article>'))?.[0];
+ const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\s\S]*?<\\/article>'))?.[0];
  if(!card || !card.includes('What you get') || !card.includes('What costs extra:') || !card.includes('lx-rate-price')) throw Error('Incomplete pricing disclosure: '+key);
  if(!contact.includes('value="'+key+'"')) throw Error('Quote option missing: '+key);
 }
@@ -154,7 +154,7 @@ const publicTools=fs.readFileSync(path.join(dist,'tools.html'),'utf8');if(!home.
 // Pricing consistency: every advertised base price matches the quote calculator.
 const rateCard={"website":6000,"professional":12000,"ecommerce":22000,"mobile":35000,"automation":18000,"system":45000,"social-starter":950,"social-growth":1800,"social-plus":3500,"care":850,"seo":1800,"managed":3000,"domain-coza":249,"domain-com":499};
 const planMatch=contact.match(/const plans=(\{[^\n]+\});/);if(!planMatch)throw Error('Quote rate data missing');const quoteRates=JSON.parse(planMatch[1]);
-for(const [key,value] of Object.entries(rateCard)){const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\\s\\S]*?<\\/article>'))?.[0];if(!card||!card.includes('R'+value.toLocaleString('en-US'))||quoteRates[key]?.price!==value)throw Error('Price mismatch: '+key);const option=contact.match(new RegExp('<option value="'+key+'">[^<]+<\\/option>'))?.[0];if(!option||!option.includes('R'+value.toLocaleString('en-US')))throw Error('Quote option price mismatch: '+key);}
+for(const [key,value] of Object.entries(rateCard)){const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\s\S]*?<\\/article>'))?.[0];if(!card||!card.includes('R'+value.toLocaleString('en-US'))||quoteRates[key]?.price!==value)throw Error('Price mismatch: '+key);const option=contact.match(new RegExp('<option value="'+key+'">[^<]+<\\/option>'))?.[0];if(!option||!option.includes('R'+value.toLocaleString('en-US')))throw Error('Quote option price mismatch: '+key);}
 if(!home.includes('R6,000')||!aiSummary.includes('R6,000')||!contact.includes('x*650+y')||!contact.includes('value="850">Website care'))throw Error('Pricing rollout incomplete');
 console.log('Pricing consistency verified');
 
@@ -268,7 +268,7 @@ const seoPages = [
 ];
 for (const file of seoPages) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
-  const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   if (!blocks.length) throw Error('Structured data missing from SEO priority page: ' + file);
   for (const block of blocks) {
     try { JSON.parse(block[1]); }
@@ -285,7 +285,7 @@ for (const [file, serviceId] of [
     throw Error('Service entity or South African service area missing: ' + file);
   }
 }
-const homeJsonLd = [...fs.readFileSync(path.join(dist, 'index.html'), 'utf8').matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+const homeJsonLd = [...fs.readFileSync(path.join(dist, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
 const homeOrganizations = [];
 for (const block of homeJsonLd) {
   const data = JSON.parse(block[1]);
