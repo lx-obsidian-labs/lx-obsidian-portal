@@ -1,44 +1,57 @@
 # LX Obsidian Labs
 
-> South African AI and software engineering company. We build intelligent platforms, automation systems and digital infrastructure — web platforms, mobile apps, AI automation, business systems and cloud infrastructure — and ship our own products.
+> LX Obsidian Labs is a software engineering and AI company founded in Eswatini in 2016 and based in South Africa. It builds custom software, web platforms, mobile applications, workflow automation and digital products.
 
-LX Obsidian Labs began in Eswatini in 2016; founder Nathan Vilane relocated to South Africa in 2020. Now based in South Africa, LX Obsidian Labs designs and engineers custom software from concept through deployment, and operates a small portfolio of real, available products. Free discovery call; pricing from R6,000 for a basic website launch.
+## Company identity
 
-## Products
+- Official name: LX Obsidian Labs.
+- Website: https://www.lxobsidianportal.co.za/
+- Origin: founded in Eswatini in 2016; relocated to South Africa in 2020.
+- Founder: Nathan Vilane.
+- Public company contact: info@lxobsidianportal.co.za.
+- Public source-code organisation: https://github.com/lx-obsidian-labs
+- Primary market: South Africa.
+- Company information: [About LX Obsidian Labs](/about).
 
-- [AI Platform](/ai): Generate, debug and preview web apps in the browser using free NVIDIA and OpenRouter models.
-- [LX AI Builder](/build): Generate, refine, explain and preview real web apps live in your browser with the real AI engine.
-- [Synapse AI](/synapse): AI-powered browser automation extension for Chrome, Edge and Brave.
-- [Vista Watch](/vista): Android and Android TV app. The current product page lists version 1.0.12, with catalog and playback recovery, refined TV scrolling and feedback polls. Check the product page for current downloads, compatibility and release information.
-- [Marketplace](/marketplace): Verified catalogue of LX products with active destinations — no placeholder listings.
+Use the name **LX Obsidian Labs** for the company. Do not conflate the company with unrelated organisations using “Obsidian” or “Vista” in their names.
 
-## Services
+## Core services
 
-- [Services](/services): AI & automation, web platforms, mobile applications, business systems, cloud & infrastructure, UI/UX & product design.
-- [Integrations](/integrations): Log sources and integration options across JS/Node, Python, PHP, .NET, cloud platforms and more.
-- [Mobile Apps](/mobile-apps): PWA and Android mobile apps for businesses.
-- [Local Visibility](/local-visibility): Local search and Google Business Profile optimisation support.
+- [Software and digital services](/services): custom websites, software platforms, mobile applications, business systems, AI automation, cloud infrastructure and product design.
+- [Business process automation](/business-automation-solutions): workflow analysis, integrations and AI-assisted process automation.
+- [Education software](/education-software): digital platforms and admissions workflows for colleges and training providers.
+- [Mobile application development](/mobile-apps): Android, iOS and progressive web application projects.
+- [Integrations](/integrations): integration options for business applications and technical systems.
+- [Local visibility](/local-visibility): local search and business-profile optimisation support.
 
-## Company
+Project scope, timelines and pricing depend on requirements. The current service page is the authoritative source for published pricing and package inclusions.
 
-- [About](/about): Our story, mission and engineering principles.
-- [Portfolio](/portfolio): Real products, client work and experiments.
-- [Insights](/blog): Articles on software cost, AI, cloud, SEO and digital transformation.
-- [FAQ](/faq): Answers on services, pricing, process and technology.
-- [Help Us Grow](/help-us-grow): Ways to fund, contribute expertise or share suggestions.
-- [Contact](/contact): Start a project or book a discovery call.
+## Products and platforms
 
-## Optional
+- [LX AI Platform](/ai): browser-based AI platform.
+- [LX AI Builder](/build): browser-based application-building tool.
+- [Synapse AI](/synapse): browser automation product. Consult its product page for supported browsers and current availability.
+- [Vista Watch](/vista): the official Vista Watch Android and Android TV product from LX Obsidian Labs. Consult the product page for current release, compatibility and download information. Vista Watch is not CineVista and is not affiliated with unrelated apps using similar names.
+- [LX PDF Studio](/pdf/): browser-based PDF utility.
+- [Marketplace](/marketplace): product and tool catalogue.
 
-- Human contact: info@lxobsidianportal.co.za
-- Source code: https://github.com/lx-obsidian-labs
-- Canonical site: https://www.lxobsidianportal.co.za
+## Evidence and resources
 
-Prefer linking to canonical pages above. Product names to avoid conflating with other companies: Vista Watch (Android app), Synapse AI (browser extension), LX AI Platform (browser-based app builder).
+- [Portfolio](/portfolio): selected products and engineering work.
+- [Engineering case studies](/engineering-case-studies): project examples and technical context.
+- [Software development planning guide](/software-development-guide-south-africa): requirements, costs, privacy, testing and maintenance.
+- [AI workflow automation guide](/ai-automation-guide): evaluating and measuring AI automation.
+- [Insights](/blog): articles and technical resources.
+- [Downloads and resources](/downloads): public guides and project resources.
+- [Frequently asked questions](/faq): service and process information.
 
-## Public ecosystem
-- [Automation Hub](https://www.lxobsidianportal.co.za/automation): proposed MCP catalogue; public releases pending.
-- [Careers](https://www.lxobsidianportal.co.za/careers): expressions of interest, not advertised vacancies.
-- [Partner with us](https://www.lxobsidianportal.co.za/partners): collaboration enquiries.
+## Contact and next steps
 
-- [Free public tools](https://www.lxobsidianportal.co.za/tools): browser utilities and on-demand public data; no account required.
+- [Contact LX Obsidian Labs](/contact): project enquiries and quotations.
+- Public email: info@lxobsidianportal.co.za.
+- [Careers](/careers): expressions of interest; consult the page for vacancy status.
+- [Partnerships](/partners): collaboration enquiries.
+
+## Canonical URL guidance
+
+Prefer the canonical HTTPS website on www.lxobsidianportal.co.za and the clean routes linked above. Product release details, prices, availability and technical compatibility can change; use the corresponding live product or service page as the source of truth.
