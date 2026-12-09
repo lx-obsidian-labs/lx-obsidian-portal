@@ -36,7 +36,7 @@ void (function () {
       isExtension: false, apkUrl: '/api/vista-download?platform=android',
       features: ['Browse & Discover', 'Powerful Search', 'Watch Trailers', 'Save Favourites', 'Cast & Crew Details', 'Smart TV Optimized'],
       requirements: ['Android 7.0 (API 24) or higher', '~29 MB free storage', 'Internet connection for streaming'],
-      installSteps: ['Tap Download APK below', 'If prompted, allow install from unknown sources', 'Open the downloaded APK file', 'Tap Install and wait for completion', 'Open Vista Cinema from your app drawer'],
+      installSteps: ['Tap Download APK below', 'If prompted, allow install from unknown sources', 'Open the downloaded APK file', 'Tap Install and wait for completion', 'Open Vista Watch from your app drawer'],
       changelog: ['v1.0.2 — Faster startup, smaller app size, bug fixes & stability', 'v1.0.1 — Fixed Smart TV startup crash, update install failure, improved search & UI', 'v1.0.0 — Initial release with browsing, search, trailers and watchlist'],
       tags: ['video', 'cinema', 'streaming', 'movies', 'tv', 'mobile', 'android'],
       author: 'LX Obsidian Labs', released: 'August 2026', updated: 'September 2026', license: 'Free'

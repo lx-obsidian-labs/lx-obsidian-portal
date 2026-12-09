@@ -3,7 +3,7 @@ import { error, handleOptions, json } from './_auth.js';
 /**
  * POST /api/collect
  *
- * First-party, privacy-safe event ingest for the Vista Cinema Android app.
+ * First-party, privacy-safe event ingest for the Vista Watch Android app.
  *
  * Design rules the payload and the handler both honour:
  *  - No personally identifying values are ever stored: no email, no account id, no device

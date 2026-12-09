@@ -1,4 +1,4 @@
-# Vista Cinema deployment runbook
+# Vista Watch deployment runbook
 
 ## Current 1.0.10 publication
 
@@ -97,7 +97,7 @@ The current model passed both an actual provider completion and authenticated Fi
 
 The existing `send_fcm_cli.mjs` uses Firebase CLI authentication for the `vista-cinema` project. A date-free coming-soon announcement was already accepted earlier. The release payload is now:
 
-- **Title:** `Vista Cinema 1.0.9 — Update required`
+- **Title:** `Vista Watch 1.0.9 — Update required`
 - **Body:** `Your smarter NVIDIA-powered AI assistant is here. Open Vista, tap Install Update Now, then approve Install to get floating chat, hands-free voice and personalized help. A kids version is also in planning.`
 - **Topic:** `vista_updates`
 - **Data:** `release_status=live`, `check_update=true`, `mandatory=true`, `kids_version=planned`.

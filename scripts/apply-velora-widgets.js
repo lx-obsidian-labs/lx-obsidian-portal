@@ -50,7 +50,7 @@ const LINKS_BAND = `<!-- VELORA:TICKER-LINKS -->
     <div class="ticker-links__track">
 ${linkCard('ai.html', 'AI Platform', 'Unified inference across NVIDIA and OpenRouter models.', 'assets/hero-image.png')}
 ${linkCard('synapse.html', 'Synapse AI', 'Conversational intelligence for your workflows.', 'assets/synapse-screenshot-2.png')}
-${linkCard('vista.html', 'Vista Cinema', 'Free movie & TV companion for Android.', 'assets/vista-marketing-1.png')}
+${linkCard('vista.html', 'Vista Watch', 'Free movie & TV companion for Android.', 'assets/vista-marketing-1.png')}
 ${linkCard('marketplace.html', 'Marketplace', 'Ready-made tools, templates and integrations.')}
 ${linkCard('mobile-apps.html', 'Mobile Apps', 'Ship to the App Store and Play Store.')}
 ${linkCard('local-visibility.html', 'Local SEO', 'Get found by nearby customers.')}

@@ -83,7 +83,7 @@ class Document {
 const capabilities=new Document('Capabilities profile');
 capabilities.title('ENGINEERING THAT MOVES BUSINESS FORWARD','2026 capabilities overview | Custom software, AI workflows and digital platforms.');
 capabilities.section('Who we are');
-capabilities.paragraph('LX Obsidian Labs is an African software engineering and AI studio, founded in Swaziland (now Eswatini) in 2016. Its founder relocated to South Africa in 2020. Today we design, develop and improve software around the workflows, users and operational needs of each client.');
+capabilities.paragraph('LX Obsidian Labs is an African software engineering and AI studio, founded in Eswatini in 2016. Its founder relocated to South Africa in 2020. Today we design, develop and improve software around the workflows, users and operational needs of each client.');
 capabilities.section('Where we can help');
 [
 'CUSTOM SOFTWARE: Bespoke business platforms, administrative systems, portals and internal productivity tools.',
@@ -130,17 +130,17 @@ discovery.paragraph('https://www.lxobsidianportal.co.za/contact');
 discovery.save('project-discovery-workbook.pdf');
 
 const install=new Document('Vista installation guide');
-install.title('VISTA CINEMA / INSTALL GUIDE','Android phone, tablet and Android TV | Version 1.0.11 listed on the LX website.');
+install.title('VISTA WATCH / INSTALL GUIDE','Android phone, tablet and Android TV | Check /vista for the current release version.');
 install.section('Before you begin');
 install.bullet('Choose the package that matches your device: Android phone/tablet or Android TV.');
 install.bullet('Use the official LX Obsidian download hub or the linked LX GitHub repository. Do not use unrelated download mirrors.');
 install.bullet('Confirm that your device has sufficient storage and permits installation from the selected source.');
 install.section('Android phone or tablet');
 install.bullet('1. Visit https://www.lxobsidianportal.co.za/downloads on your Android device.');
-install.bullet('2. Select Vista Cinema for Android and download the APK.');
+install.bullet('2. Select Vista Watch for Android and download the APK.');
 install.bullet('3. Open the downloaded file in your Files or Downloads application.');
 install.bullet('4. If prompted, grant installation permission only to the trusted app used to open the APK.');
-install.bullet('5. Follow the Android installation prompts and launch Vista Cinema.');
+install.bullet('5. Follow the Android installation prompts and launch Vista Watch.');
 install.bullet('New viewers see an introduction after choosing guest browsing or signing in; your name is optional. Existing users can replay it in Settings > About.');
 install.bullet('Eligible movie/episode downloads wait for an unmetered connection. Manage completed offline copies in Library > Downloads; some sources remain streaming-only.');
 install.section('Android TV / Google TV');
