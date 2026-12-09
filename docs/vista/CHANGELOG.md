@@ -21,7 +21,7 @@ VersionCode **17**, optional update. [Release notes and signed APK verification]
 
 Build/JVM/backend/model-contract checks pass; final physical-device coverage remains pending. See the release note for the exact scope rather than treating compilation as a device-test pass.
 
-All notable changes to Vista Cinema.
+All notable changes to Vista Watch.
 
 ## [1.0.9] - 2026-10-29
 
@@ -115,7 +115,7 @@ effect once the base has moved onto this build).
 ### Fixed
 - **Share links pointed at the wrong website.** `ViewUtils.shareMedia` was building
   `shoofaflam.tv/$type/$id` — every movie and series a viewer shared from the app sent the
-  recipient to a third-party site instead of Vista Cinema. Now shares
+  recipient to a third-party site instead of Vista Watch. Now shares
   `https://www.lxobsidianportal.co.za` (`util/ViewUtils.kt`).
 - Share copy no longer reads as brand marketing. It is written as a recommendation from the person
   sharing, which converts several times better than an announcement.
@@ -165,7 +165,7 @@ in-app update manifest pointing at `versionCode 12` (mandatory: true — every i
 onto this build before announcements can reach it).
 
 ### Added
-- **Release notifications (FCM).** Vista Cinema subscribes to the `vista_updates` topic and can
+- **Release notifications (FCM).** Vista Watch subscribes to the `vista_updates` topic and can
   now push announcements straight to every running install (`data/remote/firebase/` +
   `util/AnnouncementsStore.kt`). Tapping a release notification forces an immediate in-app
   update check. Notification permission is requested once at first launch (API 33+).
