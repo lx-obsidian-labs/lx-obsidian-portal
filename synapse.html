@@ -258,16 +258,15 @@ body:has(.syn-clean)>section.saas-section{background:#090b0f;border-color:#25293
 </section>
 
 <section class="saas-section" id="release-notes" style="border-top:1px solid #30363f">
-<div class="saas-wrap"><div class="saas-eyebrow">LATEST TEST BUILD · 28 OCTOBER 2026</div>
-<h2 class="saas-heading" style="font-size:clamp(1.8rem,3vw,2.4rem)">Synapse AI v1.2.0 — What's new</h2>
-<p style="color:var(--saas-muted);max-width:720px">Research navigation and document generation enhancements are available in this test build. Runtime reliability is still being tested.</p>
+<div class="saas-wrap"><div class="saas-eyebrow">LATEST PUBLIC TEST RELEASE · 13 DECEMBER 2026</div>
+<h2 class="saas-heading" style="font-size:clamp(1.8rem,3vw,2.4rem)">Synapse AI v1.4.1 — What's new</h2>
+<p style="color:var(--saas-muted);max-width:720px">A chat-first browser assistant release with streamlined controls, improved reply routing and more reliable browser task handling. This remains a public test release.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px">
-<article style="border:1px solid #343b45;border-radius:10px;padding:22px"><h3>Research recovery</h3><p>Tracks attempted search-result URLs to reduce repeated navigation and unproductive search loops.</p></article>
-<article style="border:1px solid #343b45;border-radius:10px;padding:22px"><h3>Document Studio</h3><p>Opens generated research reports in a browser preview with Word, PDF, HTML and TXT export options.</p></article>
-<article style="border:1px solid #343b45;border-radius:10px;padding:22px"><h3>Safer workflows</h3><p>Includes bounded research retries and improved handling of browser consent dialogs.</p></article>
+<article style="border:1px solid #343b45;border-radius:10px;padding:22px"><h3>Focused workspace</h3><p>Chat, Tools and Settings are the three primary popup views.</p></article>
+<article style="border:1px solid #343b45;border-radius:10px;padding:22px"><h3>Update awareness</h3><p>In-app update checks, newer-release notices and accurate installed-version display.</p></article>
+<article style="border:1px solid #343b45;border-radius:10px;padding:22px"><h3>Browser reliability</h3><p>Direct-reply routing, bounded browser orchestration, search recovery and Chrome download-state verification.</p></article>
 </div>
-<p style="color:var(--saas-muted);margin-top:20px">Build: <code>7a0a015f</code> · <a href="https://github.com/lx-obsidian-labs/synapse-social/actions/runs/40766898408" target="_blank" rel="noopener noreferrer">Verified CI artifact</a> · <a href="https://github.com/lx-obsidian-labs/synapse-social/pull/7" target="_blank" rel="noopener noreferrer">View change details</a></p>
-<p style="color:var(--saas-muted)">Note: The separate MCP integration branches are not bundled into this download.</p>
+<p style="color:var(--saas-muted);margin-top:20px">Package: <code>synapse-ai-v1.4.1-test.zip</code> · 154.6 KiB · <a href="/synapse/changelog">Full changelog and installation guide</a> · <a href="https://github.com/lx-obsidian-labs/synapse-social/releases/tag/v1.4.1-test" target="_blank" rel="noopener noreferrer">Verified GitHub release</a></p>
 </div></section>
 <section class="saas-section" id="web-workspace" style="border-top:1px solid #30363f"><div class="saas-wrap">
 <div class="saas-eyebrow">NO EXTENSION NEEDED FOR CHAT</div><h2 class="saas-heading">Synapse Web Workspace</h2>
@@ -278,30 +277,28 @@ body:has(.syn-clean)>section.saas-section{background:#090b0f;border-color:#25293
   <div class="saas-wrap">
     <div class="saas-eyebrow">GET SYNAPSE AI</div>
     <h2 class="saas-heading" style="font-size:clamp(1.8rem,3vw,2.4rem)">Download & install</h2>
-    <p style="color:var(--saas-muted);max-width:560px;margin:8px 0 0">The latest verified test package is available through GitHub Actions. GitHub sign-in may be required to download the artifact. This is a test build, not a published stable release.</p>
+    <p style="color:var(--saas-muted);max-width:650px;margin:8px 0 0">Download the published v1.4.1 browser extension ZIP directly. No GitHub sign-in or expiring Actions artifact is required. This is a public test release, not a stable desktop application.</p>
     <div class="syn-install">
-      <h3 class="syn-install__title">Install from the downloaded ZIP</h3>
+      <h3 class="syn-install__title">Install in Chrome, Edge or Brave</h3>
       <ol class="syn-install__list">
-        <li>Click <strong>Download for Chrome</strong> above and unzip the file. You'll get a folder containing <code>manifest.json</code>.</li>
-        <li>Open your browser's extensions page: <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>brave://extensions</code>.</li>
-        <li>Turn on <strong>Developer mode</strong> (top-right toggle).</li>
-        <li>Click <strong>Load unpacked</strong> and select the unzipped folder (the one with <code>manifest.json</code>).</li>
-        <li>Pin <strong>Synapse AI</strong> to your toolbar and click it to open the side panel. That's it — the AI works out of the box.</li>
+        <li>Download the ZIP and extract it into a permanent folder. The folder should contain <code>manifest.json</code>.</li>
+        <li>Open <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>brave://extensions</code>.</li>
+        <li>Enable <strong>Developer mode</strong>.</li>
+        <li>Select <strong>Load unpacked</strong> and choose the extracted folder containing <code>manifest.json</code>.</li>
+        <li>Pin Synapse to your browser toolbar. Review permissions and only automate pages where you are authorized to do so.</li>
       </ol>
       <div class="syn-meta">
-        <span>Version: <strong id="synapseVersionMeta">1.2.0</strong></span>
+        <span>Version: <strong>1.4.1-test</strong></span>
         <span>Manifest: <strong>MV3</strong></span>
         <span>Browsers: <strong>Chrome · Edge · Brave</strong></span>
-        <span>Requires: <strong>Chromium v100+</strong></span>
       </div>
-      <a href="https://github.com/lx-obsidian-labs/synapse-social/actions/runs/40766898408" id="synapseDownloadBtnBottom" class="syn-dl" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/lx-obsidian-labs/synapse-social/releases/download/v1.4.1-test/synapse-ai-v1.4.1-test.zip" id="synapseDownloadBtnBottom" class="syn-dl" target="_blank" rel="noopener noreferrer" download>
         <svg class="syn-dl__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span><span class="syn-dl__label">Download Synapse AI</span><span class="syn-dl__meta" id="synapseVersionBottom">v1.2.0 test build</span></span>
+        <span><span class="syn-dl__label">Download Synapse AI v1.4.1</span><span class="syn-dl__meta">Public test ZIP · 154.6 KiB</span></span>
       </a>
-      <a href="https://github.com/lx-obsidian-labs/synapse-social/releases" class="syn-github" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        Browse all releases on GitHub
-      </a>
+      <a href="https://github.com/lx-obsidian-labs/synapse-social/releases/download/v1.4.1-test/synapse-mcp-companion-test.zip" class="syn-github" target="_blank" rel="noopener noreferrer">Download optional MCP companion ↗</a>
+      <p class="syn-meta"><a href="/synapse/changelog">Read full changelog ↗</a> · <a href="https://github.com/lx-obsidian-labs/synapse-social/releases/tag/v1.4.1-test" target="_blank" rel="noopener noreferrer">Verify release and checksums ↗</a></p>
+      <p class="syn-meta">Test release note: server-backed AI features depend on the production backend rollout. Do not place provider API keys in the extension or browser storage.</p>
     </div>
   </div>
 </section>
@@ -314,7 +311,7 @@ body:has(.syn-clean)>section.saas-section{background:#090b0f;border-color:#25293
     <div class="syn-faq">
       <details>
         <summary>Is Synapse AI really free?</summary>
-        <p>Yes. Synapse AI is distributed for free via the Chrome Web Store and GitHub Releases — no trials, no limits, no subscriptions.</p>
+        <p>Synapse AI is currently available as a free public test release. Features and service limits may change before general availability.</p>
       </details>
       <details>
         <summary>Do I need an API key to use it?</summary>
@@ -334,7 +331,7 @@ body:has(.syn-clean)>section.saas-section{background:#090b0f;border-color:#25293
       </details>
       <details>
         <summary>How do I get the latest version?</summary>
-        <p>The <strong>Download</strong> button always pulls the latest build — it checks GitHub Releases automatically and falls back to the newest known version if the API is unavailable.</p>
+        <p>The download button links to the currently published v1.4.1 test release. Check the <a href="/synapse/changelog">changelog</a> for current release status and installation notes.</p>
       </details>
     </div>
   </div>
@@ -402,7 +399,7 @@ body:has(.syn-clean)>section.saas-section{background:#090b0f;border-color:#25293
   <script src="js/ui/mobile-nav.js"></script>
 <script>
   (function () {
-    var RELEASE_API = 'https://api.github.com/repos/lx-obsidian-labs/synapse-social/releases/latest';
+    var RELEASE_API = '';
     var FALLBACK = { version: '1.4.1-test', url: 'https://github.com/lx-obsidian-labs/synapse-social/releases/download/v1.4.1-test/synapse-ai-v1.4.1-test.zip' };
     var btns = [document.getElementById('synapseDownloadBtn'), document.getElementById('synapseDownloadBtnBottom')];
     var labels = [document.getElementById('synapseVersion'), document.getElementById('synapseVersionBottom'), document.getElementById('synapseVersionMeta')];
@@ -412,7 +409,7 @@ body:has(.syn-clean)>section.saas-section{background:#090b0f;border-color:#25293
       btns.forEach(function (b) { if (!b) return; var lbl = b.querySelector('.syn-dl__label'); if (lbl) lbl.textContent = (b.id === 'synapseDownloadBtnBottom') ? ('Download Synapse AI v' + v) : ('Download v' + v); });
     }
     apply(FALLBACK.version, FALLBACK.url);
-    /* Test release is pinned to the verified GitHub release asset. Do not silently swap to an older build. */
+    /* Pin the page to the verified public test release; do not silently swap to an older build. */
     /* fetch(RELEASE_API, { headers: { 'Accept': 'application/vnd.github+json' } })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (d) { var a = d.assets && d.assets[0]; if (!a || !a.browser_download_url) return; apply((d.tag_name || '').replace(/^v/, '') || FALLBACK.version, a.browser_download_url); })
