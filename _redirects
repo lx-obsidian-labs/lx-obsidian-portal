@@ -3,6 +3,10 @@
 # NOTE: apex→www redirect handled by functions/_middleware.js
 # (Cloudflare Pages _redirects cannot do host-level redirects)
 
+# Synapse changelog clean URL
+/synapse/changelog /synapse-changelog.html 200
+/synapse/changelog/ /synapse-changelog.html 200
+
 # PDF Studio: serve root-level HTML for both path variants
 /pdf             /pdf.html           200
 /pdf/            /pdf.html           200
