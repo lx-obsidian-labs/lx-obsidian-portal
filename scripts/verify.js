@@ -125,7 +125,7 @@ for(const [name,content] of [['homepage',home],['about',aboutPage],['llms.txt',a
 }
 const pricingKeys=['website','professional','ecommerce','mobile','automation','system','social-starter','social-growth','social-plus','care','seo','managed','domain-coza','domain-com'];
 for(const key of pricingKeys){
- const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\\s\\S]*?<\\/article>'))?.[0];
+ const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\s\S]*?<\\/article>'))?.[0];
  if(!card || !card.includes('What you get') || !card.includes('What costs extra:') || !card.includes('lx-rate-price')) throw Error('Incomplete pricing disclosure: '+key);
  if(!contact.includes('value="'+key+'"')) throw Error('Quote option missing: '+key);
 }
@@ -154,7 +154,7 @@ const publicTools=fs.readFileSync(path.join(dist,'tools.html'),'utf8');if(!home.
 // Pricing consistency: every advertised base price matches the quote calculator.
 const rateCard={"website":6000,"professional":12000,"ecommerce":22000,"mobile":35000,"automation":18000,"system":45000,"social-starter":950,"social-growth":1800,"social-plus":3500,"care":850,"seo":1800,"managed":3000,"domain-coza":249,"domain-com":499};
 const planMatch=contact.match(/const plans=(\{[^\n]+\});/);if(!planMatch)throw Error('Quote rate data missing');const quoteRates=JSON.parse(planMatch[1]);
-for(const [key,value] of Object.entries(rateCard)){const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\\s\\S]*?<\\/article>'))?.[0];if(!card||!card.includes('R'+value.toLocaleString('en-US'))||quoteRates[key]?.price!==value)throw Error('Price mismatch: '+key);const option=contact.match(new RegExp('<option value="'+key+'">[^<]+<\\/option>'))?.[0];if(!option||!option.includes('R'+value.toLocaleString('en-US')))throw Error('Quote option price mismatch: '+key);}
+for(const [key,value] of Object.entries(rateCard)){const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\s\S]*?<\\/article>'))?.[0];if(!card||!card.includes('R'+value.toLocaleString('en-US'))||quoteRates[key]?.price!==value)throw Error('Price mismatch: '+key);const option=contact.match(new RegExp('<option value="'+key+'">[^<]+<\\/option>'))?.[0];if(!option||!option.includes('R'+value.toLocaleString('en-US')))throw Error('Quote option price mismatch: '+key);}
 if(!home.includes('R6,000')||!aiSummary.includes('R6,000')||!contact.includes('x*650+y')||!contact.includes('value="850">Website care'))throw Error('Pricing rollout incomplete');
 console.log('Pricing consistency verified');
 
@@ -251,3 +251,142 @@ console.log('Twelve programme catalogue and 33 new draft textbook titles verifie
 if(!courseCatalogue.includes('id="practical-guidebooks"')||!courseCatalogue.includes('72 guided labs and 12 integrated capstone projects'))throw Error('Practical guidebook inventory missing');
 for(const slug of ["course-junior-developer","course-business-technology","course-ai-literacy","course-digital-entrepreneurship","course-cybersecurity-foundations","course-data-analytics","course-cloud-devops","course-financial-bookkeeping","course-digital-marketing","course-project-management","course-advanced-ai-automation","course-crm-sales"]){const page=fs.readFileSync(path.join(dist,slug+'.html'),'utf8');if(!page.includes('id="practical-guidebook"')||!page.includes('20-page learner practical manual')||!page.includes('not yet hosted as a public download'))throw Error('Practical guidebook preview missing '+slug);}
 console.log('Twelve learner practical guidebook outlines and access disclosures verified');
+
+
+// SEO authority regression checks: structured data, service entities and AI-readable company facts.
+const seoPages = [
+  'index.html',
+  'vista.html',
+  'services.html',
+  'about.html',
+  'business-automation-solutions.html',
+  'education-software.html',
+  'mobile-apps.html',
+  'software-development-guide-south-africa.html',
+  'ai-automation-guide.html',
+  'engineering-case-studies.html'
+];
+for (const file of seoPages) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (!blocks.length) throw Error('Structured data missing from SEO priority page: ' + file);
+  for (const block of blocks) {
+    try { JSON.parse(block[1]); }
+    catch (error) { throw Error('Invalid JSON-LD in ' + file + ': ' + error.message); }
+  }
+}
+for (const [file, serviceId] of [
+  ['business-automation-solutions.html', 'business-automation-solutions#service'],
+  ['education-software.html', 'education-software#service'],
+  ['mobile-apps.html', 'mobile-apps#service']
+]) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  if (!html.includes('"@type":"Service"') || !html.includes(serviceId) || !html.includes('"name":"South Africa"')) {
+    throw Error('Service entity or South African service area missing: ' + file);
+  }
+}
+const homeJsonLd = [...fs.readFileSync(path.join(dist, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+const homeOrganizations = [];
+for (const block of homeJsonLd) {
+  const data = JSON.parse(block[1]);
+  const nodes = Array.isArray(data['@graph']) ? data['@graph'] : [data];
+  for (const node of nodes) if (node['@type'] === 'Organization' && node.name === 'LX Obsidian Labs') homeOrganizations.push(node);
+}
+if (!homeOrganizations.length || homeOrganizations.some(node =>
+  node.logo !== 'https://www.lxobsidianportal.co.za/assets/og-default.png' ||
+  node.foundingDate !== '2016' ||
+  node.foundingLocation?.name !== 'Eswatini' ||
+  node.areaServed?.name !== 'South Africa'
+)) throw Error('Homepage company identity structured data is inconsistent');
+const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+for (const term of ['LX Obsidian Labs', 'Eswatini', '2016', 'South Africa', '/services', '/vista', '/contact']) {
+  if (!llms.includes(term)) throw Error('AI-readable company summary missing: ' + term);
+}
+if (/CineVista is affiliated|Vista Cinema/i.test(llms)) throw Error('Ambiguous or retired Vista product naming in llms.txt');
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+for (const route of [
+  'business-automation-solutions',
+  'education-software',
+  'mobile-apps',
+  'software-development-guide-south-africa',
+  'ai-automation-guide',
+  'engineering-case-studies'
+]) {
+  if (!sitemap.includes('https://www.lxobsidianportal.co.za/' + route + '</loc>')) {
+    throw Error('SEO priority route missing from sitemap: ' + route);
+  }
+}
+console.log('SEO authority checks passed: valid JSON-LD, service entities, company identity, llms.txt and sitemap coverage');
+
+
+// Flagship education case-study marketing checks.
+const educationCase = fs.readFileSync(path.join(dist, 'sa-innovation-college.html'), 'utf8');
+for (const marker of [
+  'SA Innovation College Website Case Study',
+  'https://www.sainnovationcollege.co.za/',
+  'https://github.com/lx-obsidian-labs/sa-innovation-college',
+  'Next.js 16',
+  'React 19',
+  'Course discovery',
+  'admissions',
+  'does not claim independently measured enrolment'
+]) {
+  if (!educationCase.toLowerCase().includes(marker.toLowerCase())) {
+    throw Error('SA Innovation College case study missing: ' + marker);
+  }
+}
+for (const block of educationCase.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+  try { JSON.parse(block[1]); }
+  catch (error) { throw Error('Invalid SA Innovation case-study JSON-LD: ' + error.message); }
+}
+const portfolioHtml = fs.readFileSync(path.join(dist, 'portfolio.html'), 'utf8');
+const caseStudiesHtml = fs.readFileSync(path.join(dist, 'engineering-case-studies.html'), 'utf8');
+const educationHtml = fs.readFileSync(path.join(dist, 'education-software.html'), 'utf8');
+for (const [file, html] of [
+  ['portfolio.html', portfolioHtml],
+  ['engineering-case-studies.html', caseStudiesHtml],
+  ['education-software.html', educationHtml]
+]) {
+  if (!html.includes('/sa-innovation-college')) throw Error('Flagship case-study discovery link missing from ' + file);
+}
+if (!sitemap.includes('https://www.lxobsidianportal.co.za/sa-innovation-college</loc>')) {
+  throw Error('Flagship education case study missing from sitemap');
+}
+if (!llms.includes('/sa-innovation-college')) throw Error('Flagship case study missing from llms.txt');
+console.log('SA Innovation College flagship case study, structured data and internal discovery paths verified');
+
+
+// Education search-intent cluster checks.
+const collegeGuide = fs.readFileSync(path.join(dist, 'college-website-checklist-south-africa.html'), 'utf8');
+for (const marker of [
+  'College Website Design Checklist for South Africa',
+  'programme information',
+  'admissions',
+  'mobile usability',
+  'accessibility',
+  'POPIA',
+  'technical SEO',
+  'https://www.sainnovationcollege.co.za/',
+  '/sa-innovation-college',
+  '/education-software',
+  '/contact'
+]) {
+  if (!collegeGuide.toLowerCase().includes(marker.toLowerCase())) {
+    throw Error('College website planning guide missing: ' + marker);
+  }
+}
+for (const block of collegeGuide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+  try { JSON.parse(block[1]); }
+  catch (error) { throw Error('Invalid college website guide JSON-LD: ' + error.message); }
+}
+if (!sitemap.includes('https://www.lxobsidianportal.co.za/college-website-checklist-south-africa</loc>')) {
+  throw Error('College website planning guide missing from sitemap');
+}
+if (!llms.includes('/college-website-checklist-south-africa')) {
+  throw Error('College website planning guide missing from llms.txt');
+}
+if (!educationHtml.includes('/college-website-checklist-south-africa') ||
+    !educationCase.includes('/college-website-checklist-south-africa')) {
+  throw Error('Education search-intent cluster internal links missing');
+}
+console.log('Education search-intent cluster passed: guide content, structured data, sitemap and internal links');
