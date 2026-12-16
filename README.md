@@ -27,7 +27,7 @@ These are project objectives, not assertions that every capability has been test
 
 ## Local development
 
-Use Node.js 22. Run `npm ci`, `npm test`, `npm run build`, then `npx wrangler pages dev dist` for a built-output preview. Never publish production environment variables. Migration scripts require reconciliation before use.
+Use Node.js 22. Run `npm ci`, `npm run check:docs`, `npm test`, and `npm run build`, then `npx wrangler pages dev dist` for a built-output preview. Never publish production environment variables. Migration scripts require reconciliation before use.
 
 ## Engineering and release checklist
 
@@ -48,7 +48,7 @@ Use Node.js 22. Run `npm ci`, `npm test`, `npm run build`, then `npx wrangler pa
 - [Release and link-integrity checks](scripts/verify.js)
 - [Engineering case study](docs/ENGINEERING_CASE_STUDY.md)
 
-Run `npm ci`, `npm test` and `npm run build` locally using Node.js 22, as configured in GitHub Actions. The contact tests cover origin, content type, malformed input, validation, unavailable storage, failed writes, honeypot behavior and successful persistence using a mocked D1 binding. Passing results and production delivery are not asserted until independently confirmed.
+Run `npm ci`, `npm run check:docs`, `npm test` and `npm run build` locally using Node.js 22, as configured in GitHub Actions. The contact tests cover origin, content type, malformed input, validation, unavailable storage, failed writes, honeypot behavior and successful persistence using a mocked D1 binding. Passing results and production delivery are not asserted until independently confirmed.
 
 ## Maintainer
 
