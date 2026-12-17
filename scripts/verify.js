@@ -69,9 +69,9 @@ for(const file of htmlFiles) {
   const candidates=[route,route+'.html',route+'/index.html'];
   // Cloudflare Pages supports explicit 200 rewrites to a different static file.
   // Resolve those destinations before reporting a local link as broken.
-  const rewrite = routes.split(/\\r?\\n/).map(line => line.trim().match(/^(\\/\\S*)\\s+(\\/\\S*)\\s+200(?:\\s|$)/)).find(match => match && match[1] === '/'+route);
+  const rewrite = routes.split(/\r?\n/).map(line => line.trim().match(/^(\/\S*)\s+(\/\S*)\s+200(?:\s|$)/)).find(match => match && match[1] === '/'+route);
   if (rewrite) {
-   const target = rewrite[2].replace(/^\\//,'');
+   const target = rewrite[2].replace(/^\//,'');
    candidates.push(target,target+'.html',target+'/index.html');
   }
   if(!candidates.some(candidate=>fs.existsSync(path.join(dist,candidate)))) throw Error('Broken local link '+href+' in '+file);
