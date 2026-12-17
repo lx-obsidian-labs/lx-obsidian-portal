@@ -100,7 +100,7 @@ for (const file of expectedDownloads) {
 }
 if (!home.includes('href="/downloads"') || !home.includes('Downloads &amp; Resources')) throw Error('Downloads not discoverable in primary navigation/footer');
 if (!downloads.includes('Version '+vistaRelease.versionName) || !downloads.includes('/api/vista-download?platform=android') || !downloads.includes('/api/vista-download?platform=tv')) throw Error('Latest official Android builds missing from downloads');
-if (!downloads.includes('GitHub sign-in') || !downloads.includes('artifact may expire')) throw Error('Synapse build caveat missing');
+if (!downloads.includes('permanent GitHub Release asset') || !downloads.includes('not a stable production release')) throw Error('Synapse release availability disclosure missing');
 if (downloads.includes('href="#"')) throw Error('Placeholder link on download hub');
 console.log('Downloads checks passed: PDF headers, files, discoverability, release links');
 
