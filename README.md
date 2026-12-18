@@ -6,15 +6,14 @@ This repository supports the web presence of LX Obsidian Labs and its software p
 
 **Website:** https://www.lxobsidianportal.co.za
 
-**Development stage:** Active Development / Iterative Release (production status must be checked against the deployed site).  
-**CI evidence (2026-11-07):** [Verify portal run 42397050121](https://github.com/lx-obsidian-labs/lx-obsidian-portal/actions/runs/42397050121) completed successfully at commit `a5f96f28d682d91931970f3be730b28e2e5f58a8`. Production lead delivery remains unverified.  
-**Verification:** Historical CI evidence is linked above; current HEAD and live lead delivery remain unverified.  
+**Development stage:** Active development / iterative release. Production status must be checked against the deployed site.  
+**Latest inspected CI evidence (2026-12-17):** [Verify portal run #306](https://github.com/lx-obsidian-labs/lx-obsidian-portal/actions/runs/50005083644) completed successfully for commit `5f76b28907d01f37fffaf644d3d23054062298ad`. This verifies the checks in that workflow only; it does not establish production lead delivery or deployment health.  
 **Implemented scope under review:** Static marketing pages, downloadable resources, Cloudflare Pages Functions contact endpoint and D1-backed lead persistence.  
-**Next milestone:** Confirm CI for contact API regression coverage, then exercise production lead persistence and notification delivery with controlled test data.
+**Remaining production verification:** Exercise lead capture, D1 persistence and notification delivery with controlled test data; confirm the deployed build and rollback procedure.
 
 The portfolio [evaluation standard](https://github.com/lx-obsidian-labs/lx-obsidian-labs/blob/main/PORTFOLIO_EVALUATION.md) separates maturity from engineering quality. Planned features do not reduce the engineering assessment.
 
-> **Architecture:** Static HTML/CSS/JavaScript, custom Node.js build, Cloudflare Pages Functions and D1. CI targets master; actual production deployment configuration remains unverified.
+> **Architecture:** Static HTML/CSS/JavaScript, custom Node.js build, Cloudflare Pages Functions and D1. CI targets `master`; actual production deployment configuration remains independently verifiable.
 
 ## Project goals
 
@@ -48,7 +47,7 @@ Use Node.js 22. Run `npm ci`, `npm test`, `npm run build`, then `npx wrangler pa
 - [Release and link-integrity checks](scripts/verify.js)
 - [Engineering case study](docs/ENGINEERING_CASE_STUDY.md)
 
-Run `npm ci`, `npm test` and `npm run build` locally using Node.js 22, as configured in GitHub Actions. The contact tests cover origin, content type, malformed input, validation, unavailable storage, failed writes, honeypot behavior and successful persistence using a mocked D1 binding. Passing results and production delivery are not asserted until independently confirmed.
+Run `npm ci`, `npm test` and `npm run build` locally using Node.js 22, as configured in GitHub Actions. The contact tests cover origin, content type, malformed input, validation, unavailable storage, failed writes, honeypot behavior and successful persistence using a mocked D1 binding. The passing workflow and production delivery are separate claims.
 
 ## Maintainer
 
@@ -61,11 +60,8 @@ Run `npm ci`, `npm test` and `npm run build` locally using Node.js 22, as config
 - [Maintainer and continuity guide](docs/MAINTAINER_GUIDE.md)
 - [Contact API reference](docs/CONTACT_API_REFERENCE.md)
 - [LX Obsidian Labs documentation standard](docs/DOCUMENTATION_STANDARD.md)
-
 - [System architecture and request flows](docs/ARCHITECTURE.md)
 - [Product API reference](docs/PRODUCT_API_REFERENCE.md)
 - [Security review and release risks](docs/SECURITY_REVIEW.md)
-
 - [Release evidence and acceptance gates](docs/RELEASE_EVIDENCE.md)
-
 - [Database recovery and migration readiness](docs/DATABASE_RECOVERY.md)
