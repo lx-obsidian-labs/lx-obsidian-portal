@@ -265,10 +265,10 @@ function injectAdSense(dir) {
     if (entry.isDirectory()) { injectAdSense(target); continue; }
     if (!entry.name.endsWith('.html')) continue;
     let html = fs.readFileSync(target, 'utf8');
-    html = html.replace(/<script\\b(?=[^>]*adsbygoogle\\.js)(?=[^>]*ca-pub-8968817915668565)[^>]*>\\s*<\\/script>/gi, '');
-    if (!/<script\\b[^>]*adsbygoogle\\.js[^>]*ca-pub-8968817915668565/i.test(html)) {
-      if (!/<\\/head>/i.test(html)) throw new Error('Cannot inject AdSense loader: missing </head> in ' + target);
-      html = html.replace(/<\\/head>/i, loader + '\\n</head>');
+    html = html.replace(/<script\b(?=[^>]*adsbygoogle\.js)(?=[^>]*ca-pub-8968817915668565)[^>]*>\s*<\/script>/gi, '');
+    if (!/<script\b[^>]*adsbygoogle\.js[^>]*ca-pub-8968817915668565/i.test(html)) {
+      if (!/<\/head>/i.test(html)) throw new Error('Cannot inject AdSense loader: missing </head> in ' + target);
+      html = html.replace(/<\/head>/i, loader + '\n</head>');
     }
     fs.writeFileSync(target, html);
   }
