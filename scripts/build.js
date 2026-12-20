@@ -13,7 +13,7 @@ const INCLUDE = [
   ...ROOT_HTML,
   'js', 'assets', 'functions',
   '_headers', '_redirects',
-  'sw.js', 'manifest.json', 'robots.txt', 'sitemap.xml', 'llms.txt',
+  'sw.js', 'manifest.json', 'robots.txt', 'sitemap.xml', 'llms.txt', 'ads.txt',
   'vista-version.json',
   'brand.json',
   'package.json'
