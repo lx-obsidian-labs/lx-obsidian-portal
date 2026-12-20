@@ -252,3 +252,25 @@ function injectFestive(dir) {
   }
 }
 injectFestive(DIST);
+
+
+// AdSense: publish one loader per HTML page so Auto ads can evaluate eligible
+// content pages. The homepage carries the publisher-verification meta tag.
+// Keep this idempotent: remove duplicate loaders for this publisher before
+// inserting the canonical async loader into <head>.
+function injectAdSense(dir) {
+  const loader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8968817915668565" crossorigin="anonymous"></script>';
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const target = path.join(dir, entry.name);
+    if (entry.isDirectory()) { injectAdSense(target); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    let html = fs.readFileSync(target, 'utf8');
+    html = html.replace(/<script\\b(?=[^>]*adsbygoogle\\.js)(?=[^>]*ca-pub-8968817915668565)[^>]*>\\s*<\\/script>/gi, '');
+    if (!/<script\\b[^>]*adsbygoogle\\.js[^>]*ca-pub-8968817915668565/i.test(html)) {
+      if (!/<\\/head>/i.test(html)) throw new Error('Cannot inject AdSense loader: missing </head> in ' + target);
+      html = html.replace(/<\\/head>/i, loader + '\\n</head>');
+    }
+    fs.writeFileSync(target, html);
+  }
+}
+injectAdSense(DIST);
