@@ -1,5 +1,7 @@
 # LX Obsidian Portal
 
+**Documentation:** [Documentation index](docs/DOCS_INDEX.md)
+
 **Company website and product portfolio | LX Obsidian Labs**
 
 This repository supports the web presence of LX Obsidian Labs and its software products. The studio began in Swaziland (now Eswatini) in 2016; founder Nathan Vilane relocated to South Africa in 2020.
