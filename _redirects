@@ -13,6 +13,7 @@
 
 # Explicit .html → clean URL redirects (301)
 /about.html      /about              301
+/nathan-vilane.html /nathan-vilane 301
 /services.html   /services           301
 /portfolio.html  /portfolio          301
 /contact.html    /contact            301
