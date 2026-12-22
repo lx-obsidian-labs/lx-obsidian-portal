@@ -147,6 +147,45 @@
 @media(max-width:760px){.nv-skill-panel{grid-template-columns:1fr;gap:14px;padding:20px 4px 4px}.nv-project-toolbar{align-items:flex-start}.nv-filter-hint{padding:5px 3px}.nv-copy-email{margin-left:0}.nv-contact-meta{gap:14px}}
 @media(prefers-reduced-motion:reduce){.nv-project,.nv-skill-cloud span{animation:none}}
 
+
+/* Editorial hero: real work, no simulated terminal or generic AI dashboard */
+.nv-hero{padding-top:88px}
+.nv-hero:after{width:300px;height:300px;right:-110px;top:30px;background:radial-gradient(circle,rgba(46,107,255,.11),transparent 70%)}
+.nv-kicker{border:0;border-left:2px solid #4e83ff;border-radius:0;padding:2px 0 2px 11px;background:none;color:#aebbd2;letter-spacing:.16em}
+.nv-kicker:before{display:none}
+.nv-hero h1{max-width:850px;font-size:clamp(3.2rem,9vw,7.2rem);line-height:.9;letter-spacing:-.085em}
+.nv-hero h1 span{background:none;color:#8eafff;-webkit-text-fill-color:initial}
+.nv-role{margin-top:22px;color:#e4e8f0;font-size:clamp(1rem,2vw,1.2rem);letter-spacing:-.02em}
+.nv-lead{max-width:650px;margin-top:17px;font-size:.98rem;line-height:1.8}
+.nv-build-ledger{position:relative;margin-top:52px;border-top:1px solid rgba(255,255,255,.19);border-bottom:1px solid rgba(255,255,255,.12)}
+.nv-build-ledger__intro,.nv-build-ledger__foot{display:flex;align-items:center;gap:14px;justify-content:space-between;color:#748198;font-size:.59rem;font-weight:800;letter-spacing:.13em}
+.nv-build-ledger__intro{padding:15px 0}
+.nv-build-ledger__rule{height:1px;flex:1;background:rgba(255,255,255,.1)}
+.nv-build-ledger__items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.nv-build-item{display:flex;align-items:flex-start;gap:13px;min-height:112px;padding:20px 18px 18px 0;color:inherit;text-decoration:none;transition:background .2s, padding .2s}
+.nv-build-item+.nv-build-item{padding-left:18px;border-left:1px solid rgba(255,255,255,.09)}
+.nv-build-item:hover{background:rgba(255,255,255,.035);padding-top:16px}
+.nv-build-item__index{padding-top:3px;color:#6089dc;font:600 .67rem ui-monospace,monospace}
+.nv-build-item__body{display:grid;gap:7px;min-width:0}
+.nv-build-item__body strong{font:600 1rem 'Space Grotesk',sans-serif;color:#f1f3f7;letter-spacing:-.025em}
+.nv-build-item__body small{color:#8994a7;font-size:.7rem;line-height:1.55}
+.nv-build-item__arrow{margin-left:auto;color:#8daeff;font-size:.9rem;transition:transform .2s}
+.nv-build-item:hover .nv-build-item__arrow{transform:translate(3px,-3px)}
+.nv-build-ledger__foot{padding:14px 0}
+.nv-build-ledger__foot a{color:#a8c0f4;text-decoration:none}
+.nv-build-ledger__foot a:hover{color:#fff}
+.nv-stats{margin-top:36px}
+@media(max-width:760px){
+ .nv-hero{padding-top:70px}
+ .nv-build-ledger{margin-top:38px}
+ .nv-build-ledger__items{grid-template-columns:1fr}
+ .nv-build-item{min-height:0;padding:16px 4px}
+ .nv-build-item+.nv-build-item{padding-left:4px;border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+ .nv-build-item:hover{padding-top:13px}
+ .nv-build-ledger__intro,.nv-build-ledger__foot{font-size:.52rem;letter-spacing:.08em}
+}
+@media(max-width:420px){.nv-build-ledger__intro{gap:8px}.nv-build-ledger__intro span:last-child{max-width:42%;text-align:right}.nv-build-ledger__foot{align-items:flex-start;gap:8px}.nv-build-ledger__foot span{max-width:55%}}
+@media(prefers-reduced-motion:reduce){.nv-build-item,.nv-build-item__arrow{transition:none}}
 </style>
 </head>
 <body>
@@ -157,35 +196,32 @@
 <span class="nv-kicker">Personal engineering portfolio</span>
 <h1>Siphesihle Nathan<br><span>Vilane.</span></h1>
 <p class="nv-role">Software Engineer · Full-Stack Development · AI Integration · Android</p>
-<p class="nv-lead">I design, build and maintain practical software — from web platforms and Android applications to AI-enabled tools, APIs and workflow automation. My work combines hands-on product development with real-world technical support and systems delivery.</p>
+<p class="nv-lead">I build software that people and organisations can actually use: web platforms, Android products, AI integrations and automation. I work across the full delivery cycle — shaping the idea, writing the code, connecting the services, testing the result and supporting it after release.</p>
 <div class="nv-actions"><a class="nv-btn nv-btn--primary" href="#projects">Explore selected projects</a><a class="nv-btn nv-btn--quiet" href="mailto:vilanenathan@gmail.com?subject=Software%20Engineering%20Opportunity">Contact me</a><a class="nv-btn nv-btn--quiet" href="https://github.com/lx-obsidian-labs" target="_blank" rel="noopener">GitHub profile ↗</a></div>
-<div class="nv-engineering-stage" aria-label="Interactive engineering overview">
-  <div class="nv-stage-top"><span><i></i> ENGINEERING WORKSPACE</span><span class="nv-stage-live">SYSTEMS THINKING · PRODUCT DELIVERY</span></div>
-  <div class="nv-stage-grid">
-    <div class="nv-terminal">
-      <div class="nv-terminal-bar"><span></span><span></span><span></span><b>nathan@lx-obsidian:~</b><small>zsh</small></div>
-      <div class="nv-terminal-body">
-        <p><span class="nv-prompt">➜</span> <span class="nv-command">whoami</span></p>
-        <p class="nv-terminal-output">Software engineer · Product builder · Problem solver</p>
-        <p><span class="nv-prompt">➜</span> <span class="nv-command">focus --areas</span></p>
-        <p class="nv-terminal-output nv-terminal-accent">web / android / ai / automation / cloud</p>
-        <p><span class="nv-prompt">➜</span> <span class="nv-command">ship --from concept --to production</span></p>
-        <p class="nv-terminal-output">Design. Build. Integrate. Test. Deploy. Maintain.</p>
-        <p class="nv-terminal-cursor"><span class="nv-prompt">➜</span> <span class="nv-caret" aria-hidden="true"></span></p>
-      </div>
-    </div>
-    <div class="nv-architecture">
-      <div class="nv-architecture-heading"><span>HOW I ENGINEER</span><small>END-TO-END SYSTEMS</small></div>
-      <div class="nv-flow-node"><span class="nv-flow-icon">01</span><span><b>Experience layer</b><small>Web · Mobile · Interfaces</small></span><em>UI</em></div>
-      <div class="nv-flow-connector"></div>
-      <div class="nv-flow-node"><span class="nv-flow-icon">02</span><span><b>Application layer</b><small>APIs · Logic · Integrations</small></span><em>API</em></div>
-      <div class="nv-flow-connector"></div>
-      <div class="nv-flow-node"><span class="nv-flow-icon">03</span><span><b>Intelligence layer</b><small>AI · Agents · Automation</small></span><em>AI</em></div>
-      <div class="nv-flow-connector"></div>
-      <div class="nv-flow-node"><span class="nv-flow-icon">04</span><span><b>Infrastructure layer</b><small>Data · Cloud · Delivery</small></span><em>OPS</em></div>
-    </div>
+<div class="nv-build-ledger" aria-label="Selected software projects">
+  <div class="nv-build-ledger__intro">
+    <span>RECENT ENGINEERING WORK</span>
+    <span class="nv-build-ledger__rule"></span>
+    <span>INDEPENDENT BUILDS · CLIENT DELIVERY</span>
   </div>
-  <div class="nv-stage-foot"><span>BUILDING SYSTEMS THAT SOLVE REAL PROBLEMS</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+  <div class="nv-build-ledger__items">
+    <a class="nv-build-item" href="/vista">
+      <span class="nv-build-item__index">01</span>
+      <span class="nv-build-item__body"><strong>Vista-Watch</strong><small>Android · Android TV · Product development</small></span>
+      <span class="nv-build-item__arrow">↗</span>
+    </a>
+    <a class="nv-build-item" href="/synapse">
+      <span class="nv-build-item__index">02</span>
+      <span class="nv-build-item__body"><strong>Synapse AI</strong><small>Browser experience · AI integration · Secure proxy</small></span>
+      <span class="nv-build-item__arrow">↗</span>
+    </a>
+    <a class="nv-build-item" href="https://www.sainnovationcollege.co.za" target="_blank" rel="noopener">
+      <span class="nv-build-item__index">03</span>
+      <span class="nv-build-item__body"><strong>SA Innovation College</strong><small>Website · CRM · Student learning portal</small></span>
+      <span class="nv-build-item__arrow">↗</span>
+    </a>
+  </div>
+  <div class="nv-build-ledger__foot"><span>FROM THE FIRST COMMIT TO THE WORKING PRODUCT</span><a href="#projects">VIEW ALL PROJECTS ↓</a></div>
 </div>
 <div class="nv-stats"><div class="nv-stat"><strong>2014</strong><span>Hands-on software development since</span></div><div class="nv-stat"><strong>2016</strong><span>Founder and software developer at LX Obsidian Labs since</span></div><div class="nv-stat"><strong>End-to-end</strong><span>Product, integration, deployment and support experience</span></div></div>
 </div></section>
