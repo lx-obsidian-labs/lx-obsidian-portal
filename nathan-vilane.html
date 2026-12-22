@@ -186,6 +186,33 @@
 }
 @media(max-width:420px){.nv-build-ledger__intro{gap:8px}.nv-build-ledger__intro span:last-child{max-width:42%;text-align:right}.nv-build-ledger__foot{align-items:flex-start;gap:8px}.nv-build-ledger__foot span{max-width:55%}}
 @media(prefers-reduced-motion:reduce){.nv-build-item,.nv-build-item__arrow{transition:none}}
+
+/* Windows CMD-inspired portfolio hero */
+.nv-build-ledger{display:none}
+.nv-cmd{position:relative;margin-top:44px;max-width:900px;border:1px solid #30343c;border-radius:9px;overflow:hidden;background:#07090d;box-shadow:0 26px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025)}
+.nv-cmd__titlebar{height:39px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#191c22;border-bottom:1px solid #30343c;color:#d6d9df;font:500 .72rem 'Inter',sans-serif}
+.nv-cmd__app{display:flex;align-items:center;gap:9px}.nv-cmd__app i{width:13px;height:13px;border:1px solid #aeb5c2;border-radius:2px;background:linear-gradient(135deg,#3478e5 50%,#e6edf8 50%)}
+.nv-cmd__app span{color:#7e8796}.nv-cmd__controls{display:flex;gap:18px;color:#9ca3af;font-size:.68rem}.nv-cmd__controls b{font-weight:500}
+.nv-cmd__screen{min-height:260px;padding:22px 23px 17px;background:#050608;color:#d7dce5;font:500 .79rem/1.8 Consolas,'Courier New',monospace}
+.nv-cmd__screen p{margin:0;color:#aeb7c6}.nv-cmd__welcome{margin-bottom:8px;color:#f0f3f8;font-weight:700;letter-spacing:.06em}.nv-cmd__welcome span{color:#8195b8;font-weight:400}
+.nv-cmd__hint{margin-top:9px!important;color:#8493aa!important}.nv-cmd__hint b{color:#a9c4ff}
+.nv-cmd__form{display:flex;align-items:center;gap:8px;margin-top:14px;min-width:0}
+.nv-cmd__form label{flex:none;color:#9dbaff;white-space:nowrap}
+.nv-cmd__form input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f1f4fa;font:inherit;caret-color:#9dbaff}
+.nv-cmd__form input::placeholder{color:#535d6e}
+.nv-cmd__form button{width:29px;height:29px;border:1px solid #303c50;border-radius:4px;background:#111925;color:#b8ccf2;cursor:pointer;font:inherit}
+.nv-cmd__form button:hover{border-color:#5d83c9;background:#17243a}
+.nv-cmd__status{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:#151920;border-top:1px solid #30343c;color:#758197;font:700 .56rem 'Inter',sans-serif;letter-spacing:.1em}
+.nv-cmd__status span:first-child{display:flex;align-items:center;gap:7px}.nv-cmd__status i{width:6px;height:6px;border-radius:50%;background:#56c78a;box-shadow:0 0 7px rgba(86,199,138,.55)}
+.nv-cmd__history{display:grid;gap:7px;margin-top:13px}
+.nv-cmd__line{white-space:pre-wrap;overflow-wrap:anywhere;color:#b7c0ce}
+.nv-cmd__line--input{color:#9dbaff}
+.nv-cmd__line--output{padding-left:0;color:#d6dce7}
+.nv-cmd__line--muted{color:#8491a5}
+.nv-cmd__line a{color:#9dbaff;text-decoration:underline;text-underline-offset:3px}
+.nv-cmd__line a:hover{color:#fff}
+@media(max-width:760px){.nv-cmd{margin-top:34px}.nv-cmd__screen{min-height:250px;padding:17px 13px;font-size:.69rem}.nv-cmd__titlebar{font-size:.65rem}.nv-cmd__status{font-size:.48rem;letter-spacing:.06em}}
+@media(max-width:420px){.nv-cmd__app span{display:none}.nv-cmd__controls{gap:12px}.nv-cmd__form{gap:5px}.nv-cmd__form label{font-size:.62rem}.nv-cmd__status span:last-child{max-width:46%;text-align:right}}
 </style>
 </head>
 <body>
@@ -198,32 +225,25 @@
 <p class="nv-role">Software Engineer · Full-Stack Development · AI Integration · Android</p>
 <p class="nv-lead">I build software that people and organisations can actually use: web platforms, Android products, AI integrations and automation. I work across the full delivery cycle — shaping the idea, writing the code, connecting the services, testing the result and supporting it after release.</p>
 <div class="nv-actions"><a class="nv-btn nv-btn--primary" href="#projects">Explore selected projects</a><a class="nv-btn nv-btn--quiet" href="mailto:vilanenathan@gmail.com?subject=Software%20Engineering%20Opportunity">Contact me</a><a class="nv-btn nv-btn--quiet" href="https://github.com/lx-obsidian-labs" target="_blank" rel="noopener">GitHub profile ↗</a></div>
-<div class="nv-build-ledger" aria-label="Selected software projects">
-  <div class="nv-build-ledger__intro">
-    <span>RECENT ENGINEERING WORK</span>
-    <span class="nv-build-ledger__rule"></span>
-    <span>INDEPENDENT BUILDS · CLIENT DELIVERY</span>
+<div class="nv-cmd" aria-label="Interactive portfolio command prompt">
+  <div class="nv-cmd__titlebar">
+    <span class="nv-cmd__app"><i></i> Command Prompt <span>— Nathan's portfolio</span></span>
+    <span class="nv-cmd__controls" aria-hidden="true"><b>—</b><b>□</b><b>×</b></span>
   </div>
-  <div class="nv-build-ledger__items">
-    <a class="nv-build-item" href="/vista">
-      <span class="nv-build-item__index">01</span>
-      <span class="nv-build-item__body"><strong>Vista-Watch</strong><small>Android · Android TV · Product development</small></span>
-      <span class="nv-build-item__arrow">↗</span>
-    </a>
-    <a class="nv-build-item" href="/synapse">
-      <span class="nv-build-item__index">02</span>
-      <span class="nv-build-item__body"><strong>Synapse AI</strong><small>Browser experience · AI integration · Secure proxy</small></span>
-      <span class="nv-build-item__arrow">↗</span>
-    </a>
-    <a class="nv-build-item" href="https://www.sainnovationcollege.co.za" target="_blank" rel="noopener">
-      <span class="nv-build-item__index">03</span>
-      <span class="nv-build-item__body"><strong>SA Innovation College</strong><small>Website · CRM · Student learning portal</small></span>
-      <span class="nv-build-item__arrow">↗</span>
-    </a>
+  <div class="nv-cmd__screen" id="nv-cmd-screen" aria-live="polite" aria-label="Command prompt output">
+    <div class="nv-cmd__welcome">NATHAN VILANE <span>· SOFTWARE ENGINEER</span></div>
+    <p>Portfolio shell [Version 1.0]</p>
+    <p>Explore my work, technical skills and experience using commands.</p>
+    <p class="nv-cmd__hint">Type <b>help</b> to see available commands.</p>
+    <div class="nv-cmd__history" id="nv-cmd-history"></div>
+    <form class="nv-cmd__form" id="nv-cmd-form" autocomplete="off">
+      <label for="nv-cmd-input">C:\Users\Nathan\portfolio&gt;</label>
+      <input id="nv-cmd-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Enter a portfolio command" placeholder="type a command..." />
+      <button type="submit" aria-label="Run command">↵</button>
+    </form>
   </div>
-  <div class="nv-build-ledger__foot"><span>FROM THE FIRST COMMIT TO THE WORKING PRODUCT</span><a href="#projects">VIEW ALL PROJECTS ↓</a></div>
-</div>
-<div class="nv-stats"><div class="nv-stat"><strong>2014</strong><span>Hands-on software development since</span></div><div class="nv-stat"><strong>2016</strong><span>Founder and software developer at LX Obsidian Labs since</span></div><div class="nv-stat"><strong>End-to-end</strong><span>Product, integration, deployment and support experience</span></div></div>
+  <div class="nv-cmd__status"><span><i></i> LOCAL PORTFOLIO SHELL</span><span>HELP · PROJECTS · SKILLS · CONTACT</span></div>
+</div><div class="nv-stats"><div class="nv-stat"><strong>2014</strong><span>Hands-on software development since</span></div><div class="nv-stat"><strong>2016</strong><span>Founder and software developer at LX Obsidian Labs since</span></div><div class="nv-stat"><strong>End-to-end</strong><span>Product, integration, deployment and support experience</span></div></div>
 </div></section>
 <section class="nv-section"><div class="nv-shell">
 <div class="nv-section-head"><span class="nv-eyebrow">What I bring</span><h2>Engineering grounded in delivery.</h2><p>My strongest work sits where software engineering meets practical implementation: building useful products, connecting systems, solving technical problems and supporting people who rely on the technology.</p></div>
@@ -394,4 +414,44 @@
  });
 })();
 </script>
-</body></html>
+
+<script>
+(function(){
+ 'use strict';
+ var form=document.getElementById('nv-cmd-form');
+ var input=document.getElementById('nv-cmd-input');
+ var history=document.getElementById('nv-cmd-history');
+ if(!form||!input||!history)return;
+ var commands={
+  help:{description:'Show available commands',run:function(){return ['Available commands:','  whoami     About Nathan','  projects   Selected software projects','  skills     Technical skills and tools','  experience Practical engineering experience','  contact    Contact details','  github     Open GitHub profile','  clear      Clear the screen'];}},
+  whoami:{description:'About Nathan',run:function(){return ['Siphesihle Nathan Vilane','Software engineer focused on full-stack development, Android, AI integration and automation.','I build and maintain practical software from concept through release.'];}},
+  projects:{description:'Selected projects',run:function(){return ['VISTA-WATCH       Android / Android TV  → /vista','SYNAPSE AI         Browser / AI integration → /synapse','SA INNOVATION      Website / CRM / learning portal → https://www.sainnovationcollege.co.za','REVONA             Python engineering package → https://pypi.org/project/revona/','Type open <project> in this shell? Use the project links on the page for full details.'];}},
+  skills:{description:'Technical skills',run:function(){return ['LANGUAGES       JavaScript · TypeScript · Python · Kotlin · Java','WEB             React · Next.js · HTML · CSS · REST APIs','MOBILE          Android · Android TV · Flutter','BACKEND         Supabase · authentication · database design','AI & AUTOMATION LLM integrations · agents · workflow automation','SYSTEMS         Cloudflare · Git · GitHub Actions · networking · IT support'];}},
+  experience:{description:'Practical experience',run:function(){return ['Founder & Software Developer — LX Obsidian Labs','Product development, web platforms, Android applications, AI integrations and automation.','Institutional IT — computer-lab maintenance, exam preparation, network printing and workstation support.','Client delivery — education and business organisations.'];}},
+  contact:{description:'Contact details',run:function(){return ['Email: vilanenathan@gmail.com','Location: Eswatini · Open to remote work and relocation','Use the Contact button below or email directly.'];}},
+  github:{description:'GitHub profile',run:function(){window.open('https://github.com/lx-obsidian-labs','_blank','noopener');return ['Opening github.com/lx-obsidian-labs'];}},
+  clear:{description:'Clear the screen',run:function(){history.textContent='';return [];}}
+ };
+ function addLine(text,kind){
+  var line=document.createElement('div');
+  line.className='nv-cmd__line nv-cmd__line--'+kind;
+  line.textContent=text;
+  history.appendChild(line);
+ }
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  var raw=input.value.trim();
+  if(!raw)return;
+  addLine('C:\\Users\\Nathan\\portfolio> '+raw,'input');
+  input.value='';
+  var key=raw.toLowerCase().split(/\s+/)[0];
+  var command=commands[key];
+  if(!command){addLine("'"+key+"' is not recognised. Type help to list available commands.",'muted');}
+  else{command.run().forEach(function(line){addLine(line,'output');});}
+  history.scrollIntoView({block:'nearest',behavior:'smooth'});
+ });
+ document.querySelector('.nv-cmd__screen').addEventListener('click',function(event){
+  if(event.target.tagName!=='A')input.focus();
+ });
+})();
+</script>\n</body></html>
