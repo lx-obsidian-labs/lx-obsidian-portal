@@ -53,6 +53,72 @@
 .nv-contact p{max-width:720px;margin:10px 0 20px;color:#aeb7c6;line-height:1.75}.nv-contact a:not(.nv-btn){color:#b7caff;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.nv-hero{padding:82px 0 58px}.nv-grid,.nv-projects,.nv-skill-groups,.nv-education,.nv-stats{grid-template-columns:1fr}.nv-stats{max-width:360px}.nv-stat{display:flex;align-items:center;gap:12px}.nv-stat span{margin:0}.nv-section{padding:54px 0}}
 @media(prefers-reduced-motion:reduce){.nv-btn,.nv-project{transition:none}}
+
+/* Engineering portfolio visual system */
+.nv-page{--nv-blue:#3978ff;--nv-cyan:#71d9ff;position:relative;isolation:isolate;overflow:hidden}
+.nv-page:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(120,150,210,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,210,.08) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 72%)}
+.nv-hero{position:relative}
+.nv-hero:after{content:"";position:absolute;width:420px;height:420px;right:-180px;top:80px;border-radius:50%;background:radial-gradient(circle,rgba(46,107,255,.16),transparent 68%);filter:blur(12px);pointer-events:none}
+.nv-hero h1{max-width:980px;text-wrap:balance}
+.nv-hero h1 span{background:linear-gradient(100deg,#fff 5%,#9bbaff 48%,#4d85ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv-lead{max-width:700px}
+.nv-engineering-stage{position:relative;margin-top:44px;padding:18px;border:1px solid rgba(130,160,220,.2);border-radius:22px;background:linear-gradient(145deg,rgba(16,22,36,.92),rgba(7,9,15,.92));box-shadow:0 26px 90px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.055);overflow:hidden}
+.nv-engineering-stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 0%,rgba(46,107,255,.15),transparent 48%)}
+.nv-stage-top,.nv-stage-foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8997b1;font:700 .64rem/1.4 'Inter',sans-serif;letter-spacing:.13em}
+.nv-stage-top>span:first-child{display:flex;align-items:center;gap:9px;color:#d8e2f7}
+.nv-stage-top i{width:7px;height:7px;border-radius:50%;background:#49d99a;box-shadow:0 0 12px #49d99a}
+.nv-stage-live{color:#6e91d5}
+.nv-stage-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:14px;margin:16px 0}
+.nv-terminal,.nv-architecture{min-width:0;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:rgba(3,6,12,.72);overflow:hidden}
+.nv-terminal-bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 13px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
+.nv-terminal-bar>span{width:7px;height:7px;border-radius:50%;background:#f06d75}.nv-terminal-bar>span:nth-child(2){background:#e9bd5b}.nv-terminal-bar>span:nth-child(3){background:#50c98b}
+.nv-terminal-bar b{margin-left:8px;color:#8390a8;font:500 .68rem 'Inter',sans-serif}.nv-terminal-bar small{margin-left:auto;color:#56647c;font-size:.62rem}
+.nv-terminal-body{padding:19px 20px 13px;font:500 .78rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e5eaf4}
+.nv-terminal-body p{margin:0 0 7px}.nv-prompt{color:#6fa0ff}.nv-command{color:#f0f4fc}.nv-terminal-output{padding-left:17px;color:#7e8da8}.nv-terminal-accent{color:#84cfff}.nv-terminal-cursor{padding-top:4px}
+.nv-caret{display:inline-block;width:7px;height:14px;vertical-align:middle;background:#77a4ff;animation:nvBlink 1s steps(2,start) infinite}
+@keyframes nvBlink{to{visibility:hidden}}
+.nv-architecture{padding:17px 18px}
+.nv-architecture-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:13px;color:#b9c9e7;font-size:.65rem;font-weight:800;letter-spacing:.12em}
+.nv-architecture-heading small{color:#60718e;font-size:.55rem}
+.nv-flow-node{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid rgba(255,255,255,.075);border-radius:10px;background:rgba(255,255,255,.025)}
+.nv-flow-icon{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px;background:rgba(46,107,255,.15);color:#8fb3ff;font:700 .62rem ui-monospace,monospace}
+.nv-flow-node>span:nth-child(2){display:grid;gap:2px;min-width:0}.nv-flow-node b{color:#e9eef9;font-size:.72rem}.nv-flow-node small{color:#8290a7;font-size:.62rem}
+.nv-flow-node em{margin-left:auto;color:#6c91d9;font:700 .6rem ui-monospace,monospace;font-style:normal}
+.nv-flow-connector{width:1px;height:10px;margin-left:24px;background:linear-gradient(#4779d8,rgba(71,121,216,.1))}
+.nv-stage-foot{padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:.58rem}
+.nv-stage-foot b{color:#83aaff;font-size:.85rem;margin-left:5px}
+.nv-stats{max-width:850px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nv-stat,.nv-card,.nv-project,.nv-role-card,.nv-contact{position:relative;overflow:hidden}
+.nv-stat{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));transition:transform .25s,border-color .25s,background .25s}
+.nv-stat:hover{transform:translateY(-4px);border-color:rgba(90,139,255,.4);background:rgba(46,107,255,.07)}
+.nv-stat strong{background:linear-gradient(100deg,#fff,#9bbaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv-card{transition:transform .28s,border-color .28s,box-shadow .28s}
+.nv-card:hover{transform:translateY(-5px);border-color:rgba(79,132,255,.38);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.nv-card h3{display:flex;align-items:center;gap:10px}
+.nv-card h3:before{content:"";width:6px;height:6px;flex:none;border-radius:2px;background:#5489ff;box-shadow:0 0 12px rgba(84,137,255,.7)}
+.nv-project{isolation:isolate;transform-style:preserve-3d;will-change:transform;background:linear-gradient(145deg,rgba(24,39,68,.62),rgba(255,255,255,.018) 70%);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.nv-project:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(63,126,255,.17),transparent 65%);transition:opacity .25s}
+.nv-project:hover:before{opacity:1}
+.nv-project small{display:flex;align-items:center;gap:8px}
+.nv-project small:before{content:"";width:6px;height:6px;border-radius:50%;background:#6c9dff;box-shadow:0 0 10px rgba(108,157,255,.7)}
+.nv-project a{display:inline-flex;align-items:center;gap:8px;width:fit-content}
+.nv-project a:after{content:"↗";transition:transform .2s}
+.nv-project a:hover:after{transform:translate(3px,-3px)}
+.nv-role-card{transition:border-color .2s,background .2s}
+.nv-role-card:hover{border-left-color:#77a4ff;background:rgba(46,107,255,.06)}
+.nv-btn{position:relative;overflow:hidden}
+.nv-btn--primary{box-shadow:0 8px 26px rgba(46,107,255,.22)}
+.nv-btn--primary:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.24),transparent);transition:transform .6s}
+.nv-btn--primary:hover:after{transform:translateX(120%)}
+.nv-section{scroll-margin-top:90px}
+.nv-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.nv-reveal.nv-visible{opacity:1;transform:translateY(0)}
+.nv-reading-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:2px;background:rgba(255,255,255,.04);pointer-events:none}
+.nv-reading-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#2e6bff,#71d9ff);box-shadow:0 0 12px rgba(46,107,255,.7)}
+@media(max-width:760px){.nv-stage-grid{grid-template-columns:1fr}.nv-engineering-stage{padding:13px;margin-top:34px}.nv-terminal-body{padding:15px 13px;font-size:.7rem}.nv-stage-top,.nv-stage-foot{font-size:.52rem;letter-spacing:.08em}.nv-stage-live{max-width:48%;text-align:right}.nv-architecture{padding:14px}.nv-stats{grid-template-columns:1fr}.nv-stat{display:block}.nv-stat span{margin-top:6px}}
+@media(max-width:420px){.nv-shell{width:min(100% - 28px,1120px)}.nv-terminal-body{font-size:.64rem}.nv-stage-top{align-items:flex-start}.nv-stage-live{font-size:.48rem}.nv-stage-foot{font-size:.48rem}}
+@media(prefers-reduced-motion:reduce){.nv-reveal{opacity:1;transform:none;transition:none}.nv-caret{animation:none}.nv-card,.nv-project,.nv-stat,.nv-role-card,.nv-btn{transition:none}}
+
 </style>
 </head>
 <body>
@@ -65,6 +131,34 @@
 <p class="nv-role">Software Engineer · Full-Stack Development · AI Integration · Android</p>
 <p class="nv-lead">I design, build and maintain practical software — from web platforms and Android applications to AI-enabled tools, APIs and workflow automation. My work combines hands-on product development with real-world technical support and systems delivery.</p>
 <div class="nv-actions"><a class="nv-btn nv-btn--primary" href="#projects">Explore selected projects</a><a class="nv-btn nv-btn--quiet" href="mailto:vilanenathan@gmail.com?subject=Software%20Engineering%20Opportunity">Contact me</a><a class="nv-btn nv-btn--quiet" href="https://github.com/lx-obsidian-labs" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+<div class="nv-engineering-stage" aria-label="Interactive engineering overview">
+  <div class="nv-stage-top"><span><i></i> ENGINEERING WORKSPACE</span><span class="nv-stage-live">SYSTEMS THINKING · PRODUCT DELIVERY</span></div>
+  <div class="nv-stage-grid">
+    <div class="nv-terminal">
+      <div class="nv-terminal-bar"><span></span><span></span><span></span><b>nathan@lx-obsidian:~</b><small>zsh</small></div>
+      <div class="nv-terminal-body">
+        <p><span class="nv-prompt">➜</span> <span class="nv-command">whoami</span></p>
+        <p class="nv-terminal-output">Software engineer · Product builder · Problem solver</p>
+        <p><span class="nv-prompt">➜</span> <span class="nv-command">focus --areas</span></p>
+        <p class="nv-terminal-output nv-terminal-accent">web / android / ai / automation / cloud</p>
+        <p><span class="nv-prompt">➜</span> <span class="nv-command">ship --from concept --to production</span></p>
+        <p class="nv-terminal-output">Design. Build. Integrate. Test. Deploy. Maintain.</p>
+        <p class="nv-terminal-cursor"><span class="nv-prompt">➜</span> <span class="nv-caret" aria-hidden="true"></span></p>
+      </div>
+    </div>
+    <div class="nv-architecture">
+      <div class="nv-architecture-heading"><span>HOW I ENGINEER</span><small>END-TO-END SYSTEMS</small></div>
+      <div class="nv-flow-node"><span class="nv-flow-icon">01</span><span><b>Experience layer</b><small>Web · Mobile · Interfaces</small></span><em>UI</em></div>
+      <div class="nv-flow-connector"></div>
+      <div class="nv-flow-node"><span class="nv-flow-icon">02</span><span><b>Application layer</b><small>APIs · Logic · Integrations</small></span><em>API</em></div>
+      <div class="nv-flow-connector"></div>
+      <div class="nv-flow-node"><span class="nv-flow-icon">03</span><span><b>Intelligence layer</b><small>AI · Agents · Automation</small></span><em>AI</em></div>
+      <div class="nv-flow-connector"></div>
+      <div class="nv-flow-node"><span class="nv-flow-icon">04</span><span><b>Infrastructure layer</b><small>Data · Cloud · Delivery</small></span><em>OPS</em></div>
+    </div>
+  </div>
+  <div class="nv-stage-foot"><span>BUILDING SYSTEMS THAT SOLVE REAL PROBLEMS</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+</div>
 <div class="nv-stats"><div class="nv-stat"><strong>2014</strong><span>Hands-on software development since</span></div><div class="nv-stat"><strong>2016</strong><span>Founder and software developer at LX Obsidian Labs since</span></div><div class="nv-stat"><strong>End-to-end</strong><span>Product, integration, deployment and support experience</span></div></div>
 </div></section>
 <section class="nv-section"><div class="nv-shell">
@@ -126,4 +220,49 @@
 <script src="/js/components/chat-widget.js?v=2"></script><script src="/js/ui/mobile-nav.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
 <script src="/js/ui/scroll-reveal.js" defer></script><script src="/js/ui/glass-footer.js" defer></script><script defer src="/js/festive-2026.js"></script>
+
+<script>
+(function(){
+  'use strict';
+  var main=document.querySelector('.nv-page');
+  if(!main)return;
+  var progress=document.createElement('div');
+  progress.className='nv-reading-progress';
+  progress.setAttribute('aria-hidden','true');
+  progress.innerHTML='<span></span>';
+  document.body.appendChild(progress);
+  var fill=progress.firstElementChild;
+  var ticking=false;
+  function updateProgress(){
+    var doc=document.documentElement;
+    var max=doc.scrollHeight-window.innerHeight;
+    fill.style.width=(max>0?Math.min(100,(window.scrollY/max)*100):0)+'%';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){window.requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});
+  updateProgress();
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveal=document.querySelectorAll('.nv-section-head,.nv-card,.nv-project,.nv-role-card,.nv-contact,.nv-stat');
+  if('IntersectionObserver' in window&&!reduce){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('nv-visible');observer.unobserve(entry.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -24px 0px'});
+    reveal.forEach(function(el){el.classList.add('nv-reveal');observer.observe(el);});
+  }
+  if(!reduce&&window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.nv-project').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+        card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
+        var rx=((y/r.height)-.5)*-2.2,ry=((x/r.width)-.5)*2.8;
+        card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform='';});
+    });
+  }
+})();
+</script>
 </body></html>
