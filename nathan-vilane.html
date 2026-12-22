@@ -119,6 +119,34 @@
 @media(max-width:420px){.nv-shell{width:min(100% - 28px,1120px)}.nv-terminal-body{font-size:.64rem}.nv-stage-top{align-items:flex-start}.nv-stage-live{font-size:.48rem}.nv-stage-foot{font-size:.48rem}}
 @media(prefers-reduced-motion:reduce){.nv-reveal{opacity:1;transform:none;transition:none}.nv-caret{animation:none}.nv-card,.nv-project,.nv-stat,.nv-role-card,.nv-btn{transition:none}}
 
+
+/* Second-pass portfolio interactions and content hierarchy */
+.nv-project-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.025)}
+.nv-project-filters{display:flex;gap:7px;flex-wrap:wrap}
+.nv-filter,.nv-skill-tab{display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#9da9bd;font:600 .77rem 'Inter',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.nv-filter span{color:#6f7f99;font:600 .62rem ui-monospace,monospace}
+.nv-filter:hover,.nv-skill-tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nv-filter.is-active,.nv-skill-tab.is-active{border-color:rgba(72,127,255,.35);background:rgba(46,107,255,.13);color:#dce7ff}
+.nv-filter.is-active span{color:#a8c3ff}
+.nv-filter-hint{color:#65738a;font-size:.59rem;font-weight:700;letter-spacing:.12em}
+.nv-project[hidden]{display:none!important}
+.nv-project{animation:nvProjectIn .32s ease both}
+@keyframes nvProjectIn{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.nv-skill-explorer{margin-bottom:18px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:linear-gradient(145deg,rgba(46,107,255,.09),rgba(255,255,255,.018))}
+.nv-skill-tabs{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.08)}
+.nv-skill-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:center;padding:24px 8px 8px}
+.nv-skill-panel-copy h3{margin:9px 0;font:600 clamp(1.25rem,2.7vw,1.8rem)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.035em}
+.nv-skill-panel-copy p{max-width:440px;color:#9eaabd;font-size:.88rem;line-height:1.75}
+.nv-skill-cloud{display:flex;align-content:center;gap:9px;flex-wrap:wrap}
+.nv-skill-cloud span{padding:10px 13px;border:1px solid rgba(120,158,235,.2);border-radius:9px;background:rgba(8,14,27,.65);color:#c6d5f1;font-size:.75rem;box-shadow:inset 0 1px rgba(255,255,255,.04);animation:nvChipIn .28s ease both}
+@keyframes nvChipIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.nv-contact-meta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.nv-contact-meta>div{display:grid;gap:5px}.nv-contact-meta small{color:#7896d1;font-size:.59rem;font-weight:800;letter-spacing:.12em}.nv-contact-meta strong{color:#dce4f3;font-size:.78rem}
+.nv-copy-email{margin-left:auto;padding:10px 13px;border:1px solid rgba(135,170,240,.25);border-radius:9px;background:rgba(255,255,255,.04);color:#dce7ff;font-size:.75rem;font-weight:700;cursor:pointer}
+.nv-copy-email:hover{background:rgba(46,107,255,.15);border-color:#5285ef}.nv-copy-email span{margin-left:8px;color:#8fb0ff}
+@media(max-width:760px){.nv-skill-panel{grid-template-columns:1fr;gap:14px;padding:20px 4px 4px}.nv-project-toolbar{align-items:flex-start}.nv-filter-hint{padding:5px 3px}.nv-copy-email{margin-left:0}.nv-contact-meta{gap:14px}}
+@media(prefers-reduced-motion:reduce){.nv-project,.nv-skill-cloud span{animation:none}}
+
 </style>
 </head>
 <body>
@@ -173,15 +201,24 @@
 </div></div></section>
 <section class="nv-section" id="projects"><div class="nv-shell">
 <div class="nv-section-head"><span class="nv-eyebrow">Selected work</span><h2>Products and platforms I have built.</h2><p>A selection of personal products, engineering tools and client-facing platforms. The links lead to public product pages, live projects or source repositories.</p></div>
-<div class="nv-projects">
-<article class="nv-project"><small>Android · Android TV</small><h3>Vista-Watch</h3><p>A movie and television companion built for Android mobile and TV environments, with device-specific experiences and product features developed for user testing.</p><a href="/vista">Explore Vista-Watch ↗</a></article>
-<article class="nv-project"><small>AI · Browser automation</small><h3>Synapse AI</h3><p>An AI-powered browser experience for natural-language navigation, search and interaction, using a secure server-side proxy for model requests.</p><a href="/synapse">Explore Synapse AI ↗</a></article>
-<article class="nv-project"><small>Python · AI engineering</small><h3>Revona</h3><p>An autonomous AI engineering tool published as a Python package, focused on planning and assisting software engineering workflows.</p><a href="https://pypi.org/project/revona/" target="_blank" rel="noopener">View package on PyPI ↗</a></article>
-<article class="nv-project"><small>AI integration · Web platforms</small><h3>AI Model Gateway &amp; Nexus AI</h3><p>AI model access and application components built with TypeScript, Next.js and Supabase, including model routing, usage tracking and user-facing interfaces.</p><a href="/ai">Explore LX AI platform ↗</a></article>
-<article class="nv-project"><small>Education · Web · CRM</small><h3>SA Innovation College</h3><p>A college digital platform I independently designed and developed, combining a public website, CRM-backed administration and lead management, and a student learning portal.</p><a href="https://www.sainnovationcollege.co.za" target="_blank" rel="noopener">Visit live platform ↗</a></article>
-<article class="nv-project"><small>Progressive web app</small><h3>Incognito Party</h3><p>An anonymous social progressive web application with a built-in tipping economy, developed as an independent product.</p><a href="https://github.com/lx-obsidian-labs/incognito-party" target="_blank" rel="noopener">Review repository ↗</a></article>
-<article class="nv-project"><small>Business platform · Full-stack</small><h3>LX Obsidian Portal</h3><p>The company platform and website ecosystem, including business-facing digital experiences, product pages and operational tooling.</p><a href="https://github.com/lx-obsidian-labs/lx-obsidian-portal" target="_blank" rel="noopener">Review repository ↗</a></article>
-<article class="nv-project"><small>Education · Client delivery</small><h3>Training and education platforms</h3><p>Web and digital delivery for training organisations, including course information, learner enquiries and practical technology support.</p><a href="/portfolio">View LX project portfolio ↗</a></article>
+
+<div class="nv-project-toolbar" aria-label="Filter projects">
+ <div class="nv-project-filters" role="group" aria-label="Project categories">
+  <button class="nv-filter is-active" type="button" data-project-filter="all" aria-pressed="true">All work <span>08</span></button>
+  <button class="nv-filter" type="button" data-project-filter="mobile" aria-pressed="false">Mobile <span>01</span></button>
+  <button class="nv-filter" type="button" data-project-filter="ai" aria-pressed="false">AI &amp; automation <span>03</span></button>
+  <button class="nv-filter" type="button" data-project-filter="web" aria-pressed="false">Web platforms <span>04</span></button>
+ </div>
+ <span class="nv-filter-hint">SELECT A DISCIPLINE TO EXPLORE</span>
+</div><div class="nv-projects">
+<article class="nv-project" data-project-category="mobile"><small>Android · Android TV</small><h3>Vista-Watch</h3><p>A movie and television companion built for Android mobile and TV environments, with device-specific experiences and product features developed for user testing.</p><a href="/vista">Explore Vista-Watch ↗</a></article>
+<article class="nv-project" data-project-category="ai"><small>AI · Browser automation</small><h3>Synapse AI</h3><p>An AI-powered browser experience for natural-language navigation, search and interaction, using a secure server-side proxy for model requests.</p><a href="/synapse">Explore Synapse AI ↗</a></article>
+<article class="nv-project" data-project-category="ai"><small>Python · AI engineering</small><h3>Revona</h3><p>An autonomous AI engineering tool published as a Python package, focused on planning and assisting software engineering workflows.</p><a href="https://pypi.org/project/revona/" target="_blank" rel="noopener">View package on PyPI ↗</a></article>
+<article class="nv-project" data-project-category="ai"><small>AI integration · Web platforms</small><h3>AI Model Gateway &amp; Nexus AI</h3><p>AI model access and application components built with TypeScript, Next.js and Supabase, including model routing, usage tracking and user-facing interfaces.</p><a href="/ai">Explore LX AI platform ↗</a></article>
+<article class="nv-project" data-project-category="web"><small>Education · Web · CRM</small><h3>SA Innovation College</h3><p>A college digital platform I independently designed and developed, combining a public website, CRM-backed administration and lead management, and a student learning portal.</p><a href="https://www.sainnovationcollege.co.za" target="_blank" rel="noopener">Visit live platform ↗</a></article>
+<article class="nv-project" data-project-category="web"><small>Progressive web app</small><h3>Incognito Party</h3><p>An anonymous social progressive web application with a built-in tipping economy, developed as an independent product.</p><a href="https://github.com/lx-obsidian-labs/incognito-party" target="_blank" rel="noopener">Review repository ↗</a></article>
+<article class="nv-project" data-project-category="web"><small>Business platform · Full-stack</small><h3>LX Obsidian Portal</h3><p>The company platform and website ecosystem, including business-facing digital experiences, product pages and operational tooling.</p><a href="https://github.com/lx-obsidian-labs/lx-obsidian-portal" target="_blank" rel="noopener">Review repository ↗</a></article>
+<article class="nv-project" data-project-category="web"><small>Education · Client delivery</small><h3>Training and education platforms</h3><p>Web and digital delivery for training organisations, including course information, learner enquiries and practical technology support.</p><a href="/portfolio">View LX project portfolio ↗</a></article>
 </div></div></section>
 <section class="nv-section"><div class="nv-shell">
 <div class="nv-section-head"><span class="nv-eyebrow">Practical experience</span><h2>Software delivery and technical operations.</h2><p>Alongside product development, I have supported the systems and infrastructure that education and training teams depend on.</p></div>
@@ -192,7 +229,19 @@
 </div></div></section>
 <section class="nv-section"><div class="nv-shell">
 <div class="nv-section-head"><span class="nv-eyebrow">Technology</span><h2>Tools and technologies.</h2></div>
-<div class="nv-skill-groups">
+
+<div class="nv-skill-explorer">
+ <div class="nv-skill-tabs" role="tablist" aria-label="Technical disciplines">
+  <button type="button" class="nv-skill-tab is-active" role="tab" aria-selected="true" data-skill-tab="frontend">Frontend</button>
+  <button type="button" class="nv-skill-tab" role="tab" aria-selected="false" data-skill-tab="backend">Backend &amp; data</button>
+  <button type="button" class="nv-skill-tab" role="tab" aria-selected="false" data-skill-tab="mobile">Mobile</button>
+  <button type="button" class="nv-skill-tab" role="tab" aria-selected="false" data-skill-tab="systems">Systems &amp; delivery</button>
+ </div>
+ <div class="nv-skill-panel" aria-live="polite">
+  <div class="nv-skill-panel-copy"><span class="nv-eyebrow" id="nv-skill-label">01 / INTERFACE ENGINEERING</span><h3 id="nv-skill-title">Building clear, responsive experiences.</h3><p id="nv-skill-description">From responsive websites to application interfaces, I focus on usable layouts, maintainable components and interactions that feel deliberate.</p></div>
+  <div class="nv-skill-cloud" id="nv-skill-cloud"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>HTML</span><span>CSS</span><span>Responsive UI</span><span>Browser APIs</span></div>
+ </div>
+</div><div class="nv-skill-groups">
 <article class="nv-card"><h3>Languages &amp; application development</h3><p>TypeScript, JavaScript, Python, Kotlin, Java, HTML, CSS, React, Next.js, progressive web apps and browser extensions.</p></article>
 <article class="nv-card"><h3>Backend &amp; data</h3><p>REST APIs, authentication, secure server-side API proxying, Supabase, database design and migrations.</p></article>
 <article class="nv-card"><h3>AI &amp; automation</h3><p>AI agents, LLM integrations, NVIDIA and OpenRouter model integrations, workflow automation and browser automation.</p></article>
@@ -210,6 +259,11 @@
 <p style="margin-top:16px;color:#929baa;font-size:.83rem">Academic result note: the 100% result is for Mathematics only, not an overall GPA or average. References are available on request.</p>
 </div></section>
 <section class="nv-section" id="contact"><div class="nv-shell"><div class="nv-contact">
+<div class="nv-contact-meta">
+ <div><small>BASED IN</small><strong>Eswatini · Open to global opportunities</strong></div>
+ <div><small>FOCUS</small><strong>Software engineering · AI · Mobile</strong></div>
+ <button type="button" class="nv-copy-email" data-copy-email="vilanenathan@gmail.com">Copy email <span>↗</span></button>
+</div>
 <span class="nv-eyebrow">Opportunities</span><h2>Let’s build something useful.</h2>
 <p>I am open to software engineering, full-stack development, AI integration, Android and automation opportunities, including remote roles and relocation. I am based in Eswatini and open to opportunities across South Africa and internationally.</p>
 <div class="nv-actions"><a class="nv-btn nv-btn--primary" href="mailto:vilanenathan@gmail.com?subject=Software%20Engineering%20Opportunity">Email Nathan</a><a class="nv-btn nv-btn--quiet" href="https://github.com/lx-obsidian-labs" target="_blank" rel="noopener">GitHub ↗</a><a class="nv-btn nv-btn--quiet" href="/portfolio">LX Obsidian Labs work ↗</a></div>
@@ -263,6 +317,45 @@
       card.addEventListener('pointerleave',function(){card.style.transform='';});
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+ 'use strict';
+ var cards=Array.prototype.slice.call(document.querySelectorAll('.nv-project[data-project-category]'));
+ var filterButtons=document.querySelectorAll('[data-project-filter]');
+ filterButtons.forEach(function(button){
+  button.addEventListener('click',function(){
+   var value=button.getAttribute('data-project-filter');
+   filterButtons.forEach(function(b){var active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
+   cards.forEach(function(card){card.hidden=value!=='all'&&card.getAttribute('data-project-category')!==value;});
+  });
+ });
+ var skillData={
+  frontend:{label:'01 / INTERFACE ENGINEERING',title:'Building clear, responsive experiences.',description:'From responsive websites to application interfaces, I focus on usable layouts, maintainable components and interactions that feel deliberate.',tags:['JavaScript','TypeScript','React','Next.js','HTML','CSS','Responsive UI','Browser APIs']},
+  backend:{label:'02 / APPLICATION ENGINEERING',title:'Connecting application logic and data.',description:'Designing the application layer: APIs, authentication, data models, service integrations and secure handling of external model requests.',tags:['REST APIs','Supabase','Authentication','Database design','Migrations','Server-side proxy','Integrations','Usage tracking']},
+  mobile:{label:'03 / MOBILE PRODUCT DEVELOPMENT',title:'Shipping experiences across devices.',description:'Building Android and Android TV product experiences, implementing user-facing features and supporting release and testing workflows.',tags:['Android','Kotlin','Java','Android TV','Google Play','Mobile UX','App testing']},
+  systems:{label:'04 / SYSTEMS & DELIVERY',title:'Making software work beyond the code.',description:'Version control, deployment workflows, cloud configuration, computer maintenance, networking, troubleshooting and operational support.',tags:['Git','GitHub','CI workflows','Cloudflare','Cloud deployment','Networking','IT support','Documentation']}
+ };
+ var tabs=document.querySelectorAll('[data-skill-tab]');
+ var label=document.getElementById('nv-skill-label'),title=document.getElementById('nv-skill-title'),desc=document.getElementById('nv-skill-description'),cloud=document.getElementById('nv-skill-cloud');
+ tabs.forEach(function(tab){
+  tab.addEventListener('click',function(){
+   var key=tab.getAttribute('data-skill-tab'),data=skillData[key];if(!data)return;
+   tabs.forEach(function(t){var active=t===tab;t.classList.toggle('is-active',active);t.setAttribute('aria-selected',String(active));});
+   label.textContent=data.label;title.textContent=data.title;desc.textContent=data.description;
+   cloud.innerHTML='';
+   data.tags.forEach(function(tag,i){var chip=document.createElement('span');chip.textContent=tag;chip.style.animationDelay=(i*35)+'ms';cloud.appendChild(chip);});
+  });
+ });
+ var copy=document.querySelector('[data-copy-email]');
+ if(copy)copy.addEventListener('click',function(){
+  var email=copy.getAttribute('data-copy-email'),original=copy.innerHTML;
+  function done(){copy.textContent='Email copied';window.setTimeout(function(){copy.innerHTML=original;},1800);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(email).then(done).catch(function(){window.location.href='mailto:'+email;});}
+  else{var field=document.createElement('textarea');field.value=email;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();try{document.execCommand('copy');done();}catch(e){window.location.href='mailto:'+email;}field.remove();}
+ });
 })();
 </script>
 </body></html>
