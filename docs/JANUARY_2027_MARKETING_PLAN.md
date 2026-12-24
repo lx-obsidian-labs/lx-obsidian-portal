@@ -81,6 +81,7 @@ Last recorded Search Console baseline (2026-11-08 to 2026-12-07): 61 clicks, 1,2
 ### LinkedIn and founder-led content
 
 - Publish two useful posts per week: one practical buyer insight and one engineering proof/example.
+- Check LinkedIn Service Marketplace provider requests at least twice weekly; qualify each brief for scope, budget, timing and fit before responding.
 - Repurpose each weekly guide into a short LinkedIn post and a short-form video.
 - Keep founder claims factual and consistent with the approved biography.
 - Do not publish client names, screenshots, logos or results without permission.
