@@ -53,7 +53,7 @@ jobs:
           name: python-manim-preview-clips
           path: video-lessons/python/media/videos/python_fundamentals/480p15/*.mp4
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
       - name: Write render summary
         if: always()
         run: |
