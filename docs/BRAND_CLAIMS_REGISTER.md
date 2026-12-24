@@ -9,7 +9,7 @@
 | Field | Working statement | Status |
 |---|---|---|
 | Brand name | LX Obsidian Labs | Approved working brand |
-| Descriptor | South African AI and software engineering studio | Use as positioning; ensure operating footprint remains accurate |
+| Descriptor | Eswatini-founded, South Africa-based AI and software engineering studio | Approved working description; do not imply a legal incorporation date |
 | Short description | Builds software, intelligent automation and digital platforms | Use where supported by actual services and work |
 | Primary market | South African businesses, with international digital reach | Strategic positioning |
 | Website | https://www.lxobsidianportal.co.za | Public URL |
@@ -21,7 +21,7 @@
 |---|---|---|
 | Studio origin | Owner-confirmed: LX Obsidian Labs began in Eswatini in 2016; founder relocated to South Africa in 2020 | Approved wording: “LX Obsidian Labs began in Eswatini in 2016.” Do not imply the current legal entity was incorporated in 2016 unless documented |
 | Founder relocated to South Africa in 2020 | Founder approval and consistency across public biography | Use only after confirmation |
-| South African company/studio | Confirm legal/operating entity, registration status and actual operating base | Prefer “South African-based studio” only if accurate |
+| South African company/studio | Confirm legal/operating entity and registration status before using a legal-company claim | Prefer “Eswatini-founded, South Africa-based studio”; do not imply a specific legal entity without evidence |
 | Service starting prices | Owner confirmed published service pricing is current | Preserve current published prices; clarify scope, exclusions and applicable taxes in individual quotes |
 | Free hosting | Written eligibility, usage limits, renewal terms and exclusions | Always qualify the offer |
 | Vista Watch version and compatibility | Current signed build, release notes, checksums and tested device matrix | Product page currently lists 1.0.12; verify artifact/checksum and device matrix before changing downloads |
