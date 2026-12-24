@@ -32,14 +32,14 @@ jobs:
           manim --renderer=cairo --disable_caching -qh --media_dir /tmp/lx-overview video-lessons/marketing/lx_studio_overview.py LXStudioOverview
           find /tmp/lx-overview/videos/lx_studio_overview -type f -name "*.mp4" -print -quit | grep -q .
           mkdir -p /tmp/lx-overview/final
-          find /tmp/lx-overview/videos/lx_studio_overview -type f -name "*.mp4" -exec cp {} /tmp/lx-overview/final/lx-studio-overview.mp4 \;
+          find /tmp/lx-overview/videos/lx_studio_overview -type f -name "*.mp4" -exec cp {} /tmp/lx-overview/final/lx-studio-overview.mp4 \\;
       - name: Upload finished overview
         uses: actions/upload-artifact@v4
         with:
           name: lx-studio-overview
           path: /tmp/lx-overview/final/lx-studio-overview.mp4
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
       - name: Publish video to website
         env:
           GH_TOKEN: ${{ github.token }}
