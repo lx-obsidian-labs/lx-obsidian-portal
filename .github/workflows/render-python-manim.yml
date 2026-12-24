@@ -15,8 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -49,7 +48,7 @@ jobs:
           set -euo pipefail
           mkdir -p video-lessons/python/output
           find video-lessons/python/output -maxdepth 1 -type f -name "*.mp4" -delete
-          find video-lessons/python/rendered/videos/python_fundamentals/480p15 -maxdepth 1 -type f -name "*.mp4" -exec cp {} video-lessons/python/output/ \;
+          find video-lessons/python/rendered/videos/python_fundamentals/480p15 -maxdepth 1 -type f -name "*.mp4" -exec cp {} video-lessons/python/output/ \\;
           echo "Collected videos:"
           ls -lh video-lessons/python/output
           count="$(find video-lessons/python/output -maxdepth 1 -type f -name "*.mp4" | wc -l)"
@@ -61,4 +60,4 @@ jobs:
           name: lx-python-manim-lessons
           path: video-lessons/python/output/*.mp4
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
