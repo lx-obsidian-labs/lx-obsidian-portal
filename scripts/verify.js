@@ -132,7 +132,7 @@ for(const [name,content] of [['homepage',home],['about',aboutPage],['llms.txt',a
 }
 const pricingKeys=['website','professional','ecommerce','mobile','automation','system','social-starter','social-growth','social-plus','care','seo','managed','domain-coza','domain-com'];
 for(const key of pricingKeys){
- const card=servicePage.match(new RegExp('<article class="lx-rate" data-package="'+key+'">[\\s\\S]*?<\\/article>'))?.[0];
+ const card=servicePage.match(new RegExp('<article class="lx-rate(?: [^"]*)?" data-package="'+key+'">[\\s\\S]*?<\\/article>'))?.[0];
  if(!card || !card.includes('What you get') || !card.includes('What costs extra:') || !card.includes('lx-rate-price')) throw Error('Incomplete pricing disclosure: '+key);
  if(!contact.includes('value="'+key+'"')) throw Error('Quote option missing: '+key);
 }
