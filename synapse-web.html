@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Synapse AI web workspace — chat, draft and export research notes in your browser.">
-<title>Synapse Web Workspace | LX Obsidian Labs</title>
+<meta name="description" content="Use Synapse AI web workspace for chat, drafting and research notes. Export a transcript or save your work as a PDF in your browser.">
+<title>Synapse AI Web Workspace | LX Obsidian Labs</title>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;background:#0b0f15;color:#eaf2f7}*{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}a{color:#67e0d2;text-decoration:none}a:hover{text-decoration:underline}
@@ -18,7 +18,7 @@ small{color:#8c9cae;display:block;margin-top:10px}footer{padding:14px 24px;color
 @media(max-width:820px){main{grid-template-columns:1fr;padding:12px}.panel{min-height:60vh}aside.panel{min-height:0}}
 </style><link rel="canonical" href="https://www.lxobsidianportal.co.za/synapse/web"><meta name="robots" content="index,follow"><meta property="og:title" content="Synapse AI Web Workspace"><meta property="og:description" content="Chat, draft and export research notes in your browser."><meta property="og:url" content="https://www.lxobsidianportal.co.za/synapse/web"></head><body>
 <header><a class="brand" href="/synapse">◆ SYNAPSE AI</a><span class="tag">WEB WORKSPACE · BETA</span><a href="/synapse">Extension & releases</a><a href="https://github.com/lx-obsidian-labs/synapse-social">Source</a></header>
-<main><section class="panel" aria-label="AI chat"><h1>Synapse Web · AI assistant</h1><div class="messages" id="messages" aria-live="polite"><div class="message assistant">Welcome to Synapse Web. Ask a question, draft content, or prepare a research outline. You can download a transcript or save a PDF using your browser's Print function.</div></div>
+<main><section class="panel" aria-label="AI chat"><h1>Synapse AI web workspace</h1><div class="messages" id="messages" aria-live="polite"><div class="message assistant">Use the Synapse AI web workspace for chat, drafting and research notes. Export a transcript or save your work as a PDF in your browser.</div></div>
 <form id="form"><textarea id="prompt" aria-label="Your message" required maxlength="6000" placeholder="What should we work on?" ></textarea><button id="submit" type="submit">Send</button></form></section>
 <aside class="panel"><h2>Workspace tools</h2><div class="body"><p>Use this web assistant for drafting, planning and document preparation. AI replies are generated using LX Obsidian Labs' existing chat endpoint.</p>
 <button id="transcript">Download conversation (.txt)</button><button id="print">Print / Save PDF</button><button id="reset">New conversation</button>
