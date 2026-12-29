@@ -46,7 +46,7 @@ if(!contactApi.includes('Untrusted origin') || !contactApi.includes('emailOK')) 
 if(!portfolio.includes('id="project-snapshots"')) throw Error('Engineering case-study snapshots missing');
 if(integrations.includes('href="#" class="integration-card"')) throw Error('Dead integration CTAs present');
 if(ai.includes('index.html#pricing')) throw Error('Invalid AI pricing link present');
-if(!/<h1\b[^>]*id="home-title"[^>]*>Website development, apps and AI<br>\s*<span>for South African businesses\.<\/span><\/h1>/.test(home)) throw Error('Homepage positioning reverted');
+if(!/<h1\b[^>]*id="home-title"[^>]*>Website development in South Africa<br>\s*<span>plus apps, AI and business software\.<\/span><\/h1>/.test(home)) throw Error('Homepage SEO positioning reverted');
 console.log('Marketing verification passed: secure lead capture, honest CTAs, case study snapshots, updated positioning');
 
 // Site-wide design, navigation and link-integrity guardrails.
@@ -172,7 +172,7 @@ const seoUrls=[...seoSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 if(new Set(seoUrls).size!==seoUrls.length)throw Error('Duplicate sitemap entries');
 for(const [route,file] of [['/pdf/','pdf/index.html'],['/privacy-policy','privacy-policy.html'],['/vista-terms','vista-terms.html'],['/synapse/web','synapse/web/index.html']]){const content=fs.readFileSync(path.join(dist,file),'utf8');if(!seoUrls.includes(seoOrigin+route)||!content.includes('rel="canonical" href="'+seoOrigin+route+'"'))throw Error('Canonical mismatch: '+route);}
 for(const route of ['/software-development-guide-south-africa','/ai-automation-guide','/obsidian-labs','/engineering-case-studies'])if(!home.includes('href="'+route+'"'))throw Error('SEO discovery link missing: '+route);
-if(!home.includes('R6,000')||!servicePage.includes('Website development, software and AI services in South Africa'))throw Error('Commercial SEO positioning missing');
+if(!home.includes('R6,000')||!servicePage.includes('Software development services in South Africa'))throw Error('Commercial SEO positioning missing');
 console.log('SEO canonical and discovery checks passed');
 
 // Obsidian Learn: public previews must not expose private paid course materials.
