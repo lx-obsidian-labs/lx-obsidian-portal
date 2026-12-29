@@ -7,6 +7,10 @@
 /synapse/changelog /synapse-changelog.html 200
 /synapse/changelog/ /synapse-changelog.html 200
 
+# Synapse Web workspace clean URL
+/synapse/web /synapse-web.html 200
+/synapse/web/ /synapse-web.html 200
+
 # PDF Studio: serve root-level HTML for both path variants
 /pdf             /pdf.html           200
 /pdf/            /pdf.html           200
