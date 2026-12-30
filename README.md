@@ -17,6 +17,12 @@ The portfolio [evaluation standard](https://github.com/lx-obsidian-labs/lx-obsid
 
 > **Architecture:** Static HTML/CSS/JavaScript, custom Node.js build, Cloudflare Pages Functions and D1. CI targets `master`; actual production deployment configuration remains independently verifiable.
 
+## Homepage preview
+
+Live capture of the deployed portal homepage ([lxobsidianportal.co.za](https://www.lxobsidianportal.co.za), 30 December 2026):
+
+![LX Obsidian Labs portal homepage](docs/assets/portal-homepage.jpg)
+
 ## Project goals
 
 - Present LX Obsidian Labs and its engineering services
