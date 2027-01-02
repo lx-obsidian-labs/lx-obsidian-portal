@@ -213,11 +213,32 @@
 .nv-cmd__line a:hover{color:#fff}
 @media(max-width:760px){.nv-cmd{margin-top:34px}.nv-cmd__screen{min-height:250px;padding:17px 13px;font-size:.69rem}.nv-cmd__titlebar{font-size:.65rem}.nv-cmd__status{font-size:.48rem;letter-spacing:.06em}}
 @media(max-width:420px){.nv-cmd__app span{display:none}.nv-cmd__controls{gap:12px}.nv-cmd__form{gap:5px}.nv-cmd__form label{font-size:.62rem}.nv-cmd__status span:last-child{max-width:46%;text-align:right}}
+
+/* Nathan portfolio: floating app-style bottom navigation */
+.nv-app-nav{position:fixed!important;z-index:999!important;top:auto!important;right:auto!important;bottom:max(18px,env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%)!important;width:min(620px,calc(100% - 36px))!important;height:auto!important;min-height:0!important;padding:5px!important;border:1px solid rgba(150,180,235,.22)!important;border-radius:24px!important;background:linear-gradient(135deg,rgba(23,31,48,.94),rgba(7,10,18,.92))!important;box-shadow:0 18px 60px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.09)!important;backdrop-filter:blur(24px) saturate(165%)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important}
+.nv-app-nav .velora-nav__inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;gap:4px!important;width:100%!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:19px!important;background:transparent!important;box-shadow:none!important}
+.nv-app-nav .nv-tab{display:flex;min-width:0;min-height:58px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 4px;border:1px solid transparent;border-radius:16px;color:#929db1;text-decoration:none;font:600 .65rem/1.1 Inter,system-ui,sans-serif;letter-spacing:.01em;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.nv-app-nav .nv-tab-icon{font:500 1.2rem/1 ui-sans-serif,system-ui,sans-serif;color:#a8b7d2}
+.nv-app-nav .nv-tab:hover{color:#fff;background:rgba(255,255,255,.055)}
+.nv-app-nav .nv-tab.is-active{color:#fff;border-color:rgba(78,132,255,.25);background:linear-gradient(145deg,rgba(46,107,255,.25),rgba(46,107,255,.09));box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.nv-app-nav .nv-tab.is-active .nv-tab-icon{color:#8fb4ff}
+.nv-page{padding-top:0!important;padding-bottom:120px!important}
+.nv-section{scroll-margin-top:28px!important}
+#main{scroll-margin-top:24px}
+@media(max-width:520px){.nv-app-nav{bottom:max(10px,env(safe-area-inset-bottom))!important;width:calc(100% - 24px)!important;border-radius:21px!important}.nv-app-nav .velora-nav__inner{gap:2px!important}.nv-app-nav .nv-tab{min-height:56px;padding:6px 2px;font-size:.59rem;gap:5px}.nv-app-nav .nv-tab-icon{font-size:1.1rem}.nv-page{padding-bottom:108px!important}}
+@media(prefers-reduced-motion:reduce){.nv-app-nav .nv-tab{transition:none}}
+
 </style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
-<header class="velora-nav" id="veloraNav"><div class="velora-nav__inner"></div></header>
+<header class="velora-nav nv-app-nav" id="veloraNav" aria-label="Portfolio navigation"><nav class="velora-nav__inner" aria-label="Main portfolio sections">
+<a class="nv-tab is-active" href="#main" data-nav-section="main"><span class="nv-tab-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a class="nv-tab" href="#projects" data-nav-section="projects"><span class="nv-tab-icon" aria-hidden="true">▦</span><span>Projects</span></a>
+<a class="nv-tab" href="#experience" data-nav-section="experience"><span class="nv-tab-icon" aria-hidden="true">⌁</span><span>Experience</span></a>
+<a class="nv-tab" href="#skills" data-nav-section="skills"><span class="nv-tab-icon" aria-hidden="true">⌘</span><span>Skills</span></a>
+<a class="nv-tab" href="#contact" data-nav-section="contact"><span class="nv-tab-icon" aria-hidden="true">✉</span><span>Contact</span></a>
+</nav></header>
 <main id="main" class="nv-page" style="padding-top:64px">
 <section class="nv-hero"><div class="nv-shell">
 <span class="nv-kicker">Personal engineering portfolio</span>
@@ -276,14 +297,14 @@
 <article class="nv-project" data-project-category="web"><small>Business platform · Full-stack</small><h3>LX Obsidian Portal</h3><p>The company platform and website ecosystem, including business-facing digital experiences, product pages and operational tooling.</p><a href="https://github.com/lx-obsidian-labs/lx-obsidian-portal" target="_blank" rel="noopener">Review repository ↗</a></article>
 <article class="nv-project" data-project-category="web"><small>Education · Client delivery</small><h3>Training and education platforms</h3><p>Web and digital delivery for training organisations, including course information, learner enquiries and practical technology support.</p><a href="/portfolio">View LX project portfolio ↗</a></article>
 </div></div></section>
-<section class="nv-section"><div class="nv-shell">
+<section class="nv-section" id="experience"><div class="nv-shell">
 <div class="nv-section-head"><span class="nv-eyebrow">Practical experience</span><h2>Software delivery and technical operations.</h2><p>Alongside product development, I have supported the systems and infrastructure that education and training teams depend on.</p></div>
 <div class="nv-timeline">
 <article class="nv-role-card"><h3>Founder &amp; Software Developer — LX Obsidian Labs</h3><div class="nv-meta">2016 – Present</div><p>Founded and lead a software and digital-solutions operation, taking projects from concept through implementation, deployment and maintenance. Build web platforms, mobile applications, AI-enabled tools, automation systems and integrations for client organisations.</p></article>
 <article class="nv-role-card"><h3>Institutional IT, networking &amp; computer-lab support</h3><div class="nv-meta">Training and education environments</div><p>Practical technical support across college environments, including exam-lab preparation and maintenance. Work has included connecting workstations across local networks, configuring shared/network printers, installing printer drivers, setting up file sharing, troubleshooting IP and connectivity issues, and maintaining computers for reliable exam operations.</p><p style="margin-top:8px">Also supported Sage Pastel installation and configuration, company profile setup and authorised access to company data across networked workstations. Printer support is focused on configuration and common connectivity/functionality issues.</p></article>
 <article class="nv-role-card"><h3>Client software delivery</h3><div class="nv-meta">Education and business organisations</div><p>Delivered software and digital solutions for organisations including Crane International Academy, Excell Training Academy, Newton's 4th Training Academy and Beyond Lifestyle.</p></article>
 </div></div></section>
-<section class="nv-section"><div class="nv-shell">
+<section class="nv-section" id="skills"><div class="nv-shell">
 <div class="nv-section-head"><span class="nv-eyebrow">Technology</span><h2>Tools and technologies.</h2></div>
 
 <div class="nv-skill-explorer">
@@ -454,4 +475,17 @@
   if(event.target.tagName!=='A')input.focus();
  });
 })();
-</script>\n</body></html>
+</script>\n
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('.nv-app-nav [data-nav-section]')];
+  const sections=tabs.map(tab=>document.getElementById(tab.dataset.navSection)).filter(Boolean);
+  function activate(id){tabs.forEach(tab=>{const active=tab.dataset.navSection===id;tab.classList.toggle('is-active',active);if(active)tab.setAttribute('aria-current','location');else tab.removeAttribute('aria-current');});}
+  tabs.forEach(tab=>tab.addEventListener('click',()=>activate(tab.dataset.navSection)));
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)activate(visible.target.id);},{rootMargin:'-20% 0px -55% 0px',threshold:[0,.15,.35,.6]});
+    sections.forEach(section=>observer.observe(section));
+  }
+})();
+</script>
+</body></html>
